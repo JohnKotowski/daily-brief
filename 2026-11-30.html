@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-11-30</title>
+<style>
+  :root { --cream:#f4f9fd; --ink:#152230; --rust:#1fa1ff; --rust-dark:#0772c0; --olive:#0fb5c0; --sand:#dde9f3; --slate:#4a5b6e; --rule:#c2d4e3; --ocean:#0b5786; --gold:#d18b1f; --green:#1b7a3e; --amber:#c68514; --red:#b8453a; }
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--cream); color:var(--ink); margin:0; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .container { max-width: 720px; margin: 0 auto; padding: 18px 16px 60px; }
+  header.brief-head { padding: 10px 0 18px; border-bottom: 2px solid var(--rust); margin-bottom: 16px; }
+  header.brief-head h1 { font-size: 24px; margin: 0 0 2px; color: var(--rust-dark); letter-spacing: -0.01em; }
+  header.brief-head .sub { font-size: 13px; color: var(--slate); margin: 0; }
+  nav.section-nav { background: var(--sand); border-radius: 6px; padding: 10px 12px; margin: 0 0 18px; font-size: 12px; position: sticky; top: 4px; z-index: 10; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  nav.section-nav a { color: var(--rust-dark); text-decoration: none; margin-right: 14px; font-weight: 600; display: inline-block; }
+  h2.bucket-head { font-size: 16px; color: var(--rust-dark); margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* AGENDA */
+  .agenda { display: flex; flex-direction: column; gap: 6px; }
+  .agenda-item { display: flex; gap: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .agenda-item .time { flex: none; width: 92px; font-weight: 700; color: var(--rust-dark); font-size: 13px; }
+  .agenda-item .body { flex: 1; min-width: 0; }
+  .agenda-item .title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .agenda-item .meta { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .agenda-item .cal-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--sand); color: var(--slate); margin-left: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.05em; }
+  .agenda-conflict { border-left: 3px solid var(--red); background: #fdf2f2; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-conflict strong { color: var(--red); }
+  .agenda-note { border-left: 3px solid var(--amber); background: #fdf8ec; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* TASKS */
+  h3.task-group { font-size: 13px; color: var(--slate); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .task { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .task .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .task .title { font-weight: 700; font-size: 14px; }
+  .task .due { font-size: 11px; color: var(--slate); flex: none; }
+  .task .due.overdue { color: var(--red); font-weight: 700; }
+  .task .chip { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; color: #fff; }
+  .task.in-progress .chip { background: var(--amber); }
+  .task.human-in-loop .chip { background: var(--gold); color: var(--ink); }
+  .task.review .chip { background: var(--olive); }
+  .task.ready .chip { background: var(--slate); }
+  .task .prio { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; border: 1px solid var(--red); color: var(--red); }
+  .task .next { font-size: 13px; margin-top: 6px; }
+  .task a.task-link { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .task a.task-link:hover { text-decoration: underline; }
+  .task-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* CONVERSATIONS */
+  .conv { display: flex; gap: 10px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position: relative; }
+  .conv .flag { flex: none; width: 4px; align-self: stretch; border-radius: 2px; }
+  .conv.followup .flag { background: var(--amber); }
+  .conv.action .flag { background: var(--red); }
+  .conv.fyi .flag { background: var(--olive); }
+  .conv .main { flex: 1; min-width: 0; }
+  .conv .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .conv .who { font-weight: 700; font-size: 14px; }
+  .conv .when { font-size: 11px; color: var(--slate); flex: none; }
+  .conv .subj { font-size: 13px; color: var(--slate); margin-top: 2px; }
+  .conv .note { font-size: 13px; margin-top: 6px; }
+  .conv .badge { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; color: #fff; vertical-align: middle; }
+  .conv.followup .badge { background: var(--amber); }
+  .conv.action .badge { background: var(--red); }
+  .conv.fyi .badge { background: var(--olive); }
+  .conv a.open-thread { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .conv a.open-thread:hover { text-decoration: underline; }
+
+  /* NEWS */
+  details.item { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0; margin: 8px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  details.item summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 15px; line-height: 1.35; list-style: none; position: relative; padding-right: 30px; }
+  details.item summary::-webkit-details-marker { display: none; }
+  details.item summary::after { content: '+'; position: absolute; right: 14px; top: 12px; color: var(--rust); font-weight: 400; font-size: 18px; transition: transform 0.2s; }
+  details.item[open] summary::after { content: '−'; }
+  details.item summary .source-tag { display: inline-block; background: var(--sand); color: var(--slate); font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  details.item summary .teaser { display: block; font-weight: 400; font-size: 13px; color: var(--slate); margin-top: 4px; line-height: 1.4; }
+  details.item .body-news { padding: 0 14px 14px; }
+  details.item .body-news p { margin: 6px 0 10px; font-size: 14px; }
+  details.item .body-news a.source-link { display: inline-block; background: var(--rust); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  details.item .body-news a.source-link:hover { background: var(--rust-dark); }
+
+  footer { font-size: 11px; color: var(--slate); margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--rule); text-align: center; }
+  footer a { color: var(--rust-dark); }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="brief-head">
+<h1>Daily Brief</h1>
+<p class="sub">Monday, November 30, 2026 · First day in Copenhagen; times below are Ottawa time with Copenhagen alongside · Nicole's 3:00 PM walk to the apartment is the same hour as the Janni demo · CIHA camp payment is due tomorrow · personal calendar and personal inbox could not be read today</p>
+</header>
+
+<nav class="section-nav">
+<a href="#agenda">Today's Agenda</a>
+<a href="#tasks">Tasks</a>
+<a href="#conversations">Conversations</a>
+<a href="#ai-products">AI Products</a>
+<a href="#ai-meta">AI Industry</a>
+<a href="#innovation">Innovation</a>
+<a href="#newsletters">Newsletters</a>
+</nav>
+
+<!-- ============== SECTION 1 · TODAY'S AGENDA ============== -->
+<h2 class="bucket-head" id="agenda">Today's Agenda · Mon Nov 30</h2>
+
+<div class="agenda-conflict">
+<strong>⚠️ Agenda is incomplete: your personal calendars did not answer again today.</strong> gog for the personal account is still invalid_grant (day 93), and the claude.ai Calendar connector refused for the second morning and needs reconnecting in claude.ai. The work calendars and the kids' PuckFinder feed were read live at 5:00 AM ET. Anything on your primary or Family calendar that was added after 5:00 AM Saturday is not shown.
+</div>
+
+<div class="agenda-conflict">
+<strong>⚠️ Conflict at 9:00 AM ET, 3:00 PM in Copenhagen: the Janni demo and Nicole's walk to the apartment.</strong> "Janni PricingSaaS Demo" runs 3:00 to 4:00 PM Copenhagen time with Janni Zesach and Jordan Discola of Volaris both accepted, and PricingSaaS L10 follows until 5:00 PM. Nicole's Friday email has her walking you and David to the apartment at 3:00 PM. Suggestion: you are in the office with her this morning, so ask her to move the walk to 5:00 PM after L10, or to take David at 3:00 and leave you the address and a key.
+</div>
+
+<div class="agenda">
+
+<div class="agenda-item">
+<div class="time">9:00 AM<br><span style="font-weight:400;">to 10:00</span></div>
+<div class="body">
+<div class="title">Janni PricingSaaS Demo <span class="cal-tag">work · pricingsaas</span></div>
+<div class="meta">3:00 PM in Copenhagen. Organiser Rob; Janni Zesach and Jordan Discola (Volaris) accepted, Natasha Fura declined. Same hour as the apartment walk; see the note above.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">10:00 AM<br><span style="font-weight:400;">to 11:00</span></div>
+<div class="body">
+<div class="title">PricingSaaS L10 <span class="cal-tag">work · pricingsaas</span></div>
+<div class="meta">4:00 PM in Copenhagen, with Rob.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">5:00 PM<br><span style="font-weight:400;">to 6:00</span></div>
+<div class="body">
+<div class="title">Lily · Wildcats U13BB practice, Nepean Sportsplex rink 1 <span class="cal-tag">kids · PuckFinder</span></div>
+<div class="meta">At home; 11:00 PM in Copenhagen. Nothing else is on the kids' feed for today.</div>
+</div>
+</div>
+
+</div>
+
+<div class="agenda-note">
+<strong>Tue Dec 1:</strong> "MEET: John &lt;&gt; Ulrik 1:1" now shows 4:30 to 5:30 AM ET, which is 10:30 AM in Copenhagen (yesterday I reported 4:45); your response on it is still blank. Weekly Scrum at 8:00 AM ET (2:00 PM Copenhagen) and Content Strategy Weekly at 10:00 AM ET (4:00 PM). "PuckFinder &lt;&gt; SDR Academy", which you set up on Sunday with Connor Sheehan and Becky McGee, is at 4:30 PM ET, and that is 10:30 PM in Copenhagen. The CIHA camp payment is due that day. Saturday's read of the Family calendar also had Lily's math test at 3:30 PM ET.<br>
+<strong>Further out:</strong> Joshua's U18B-A team added three games in Smiths Falls: Fri Dec 11 at 11:00 AM against Arnprior and 2:15 PM against Ottawa North, and Sat Dec 12 at 9:00 AM against Casselman. The Friday games fall in school hours.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 6px 0 0;">2 work events today (Janni demo 9:00 AM, L10 10:00 AM). Read live: the buyerson and pricingsaas accounts through gog, which includes the PuckFinder kids' feed and the Willingness to Pay calendar shared onto pricingsaas. Not read: the personal account's primary, Family, SSHD AAA 2013, Wildcats U11B, Myers Snipers and Holidays calendars; gog returned invalid_grant and the claude.ai Calendar connector asked to be reconnected. <code>gog auth login</code> for the personal account would restore both the calendars and the personal inbox. No squash game is on any calendar I could read.</p>
+
+<!-- ============== SECTION 2 · MISSION CONTROL TASKS ============== -->
+<h2 class="bucket-head" id="tasks">Mission Control · Open Tasks</h2>
+<p class="task-empty">🟢 No open tasks on the board. In progress, blocked, review and ready all came back empty (raw API, HTTP 200 on all four, Monday 05:01 ET). Everything in the next section is waiting on you. Things I can take while you are away if you say "track it": the PuckFinder production errors, a holding reply to Mauricio, the table Supabase flagged on puck-finder-staging, and what is still calling Firecrawl's v1 API.</p>
+
+<!-- ============== SECTION 3 · CONVERSATIONS ============== -->
+<h2 class="bucket-head" id="conversations">Active Conversations · Last 7 Days</h2>
+
+<div class="agenda-note">
+<strong>Work inboxes read today; personal inbox not read.</strong> buyerson and pricingsaas came through gog. The personal inbox has no working path: gog is revoked and the claude.ai Gmail connector asked to be reconnected. My last full read of it was Monday Nov 23, so cards marked "carried" are a week old. Since yesterday's brief no person has written to either work inbox and you sent no email; the one thing you did was create Tuesday's SDR Academy meeting. The new items are automated notices, which I read past the usual filter: a Cursor sign-in request and a Grok login on Sunday morning, a fourth Venn deposit, PostHog's weekly error digest for PuckFinder, and two spending notices.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 0 0 12px;">
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--red); color:#fff;">Action</span> needs something concrete from you &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--amber); color:#fff;">Follow-up</span> ball is in play, watch it &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--olive); color:#fff;">FYI</span> informational only</p>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Nicole Høyer (WTP), today's 3:00 PM walk to the apartment</div>
+<div class="when">Fri Nov 27 · pricingsaas · today</div>
+</div>
+<div class="subj">"When you land on the 30th just come to the office. At 3pm I'll walk you and David to the apartment."</div>
+<div class="note">Nothing new in the thread since your "Thank you!" on Friday. The 3:00 PM walk is the same hour as the Janni demo, so settle a new time with Nicole in person this morning. Also still open from her email: it gives the office as St. Kongensgade 68 while her signature says 72. Ulrik's and Sally's mobile numbers are in the thread.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a21d6032c110e19" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Carried, personal inbox: CIHA camp payment due tomorrow, Cobourg hotel, Patricia Bouvier</div>
+<div class="when">Tue Nov 17 and Wed Nov 18 · personal · not re-read since Mon Nov 23</div>
+</div>
+<div class="subj">CIHA 2027 Elite Summer Camp: payment and forms due Tue Dec 1</div>
+<div class="note">The CIHA payment is due tomorrow, with health and waiver forms. The payment link named Jul 19–23 while the acceptance said Jul 12–16, so check the week before paying. Patricia's request to pass Ines's CV to your contacts in Copenhagen was unanswered a week ago, and you are with those contacts today. The Best Western block for the Cobourg tournament (Jan 29–31, 2027) ended on Nov 23, and I had found no booking confirmation by then. On the Wildcats U13BB team account, the Cosgroves' $1,000, Kristy Connor's $1,000 and Anna Ludlow's $500 were outstanding or unconfirmed a week ago. Any of these may have moved since; I cannot see.
+<a class="open-thread" href="https://mail.google.com/mail/u/johnhkotowski@gmail.com/#inbox/1a1eabfdf8fbfc58" target="_blank">Open CIHA →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/johnhkotowski@gmail.com/#inbox/1a1edc61295f0fb0" target="_blank">Open Patricia →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/johnhkotowski@gmail.com/#inbox/1a1ebddc837c9228" target="_blank">Open hotel block →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/johnhkotowski@gmail.com/#inbox/1a1f14f222cd895f" target="_blank">Open Cosgroves →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Oliver Brunchmann and Nicole Høyer (WTP), book gifts</div>
+<div class="when">Fri Nov 27 · pricingsaas · due Wed Dec 2</div>
+</div>
+<div class="subj">"Let's keep the sheet going for now, and we can add a column for shipping preference."</div>
+<div class="note">Nothing new since Oliver's reply on Friday, and the list is due in two days. Your part: go through the shared sheet, add companies, the number of books and the person who should get the note, and mark in red anyone who should not receive one. The sheet is linked in the thread. Oliver and Nicole are in the same office as you today.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a217f755e15dc71" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Account activity on your buyerson address: Fly.io, Cursor, Grok</div>
+<div class="when">Sat Nov 28 and Sun Nov 29 · buyerson · Sunday's two are new</div>
+</div>
+<div class="subj">"[Fly.io] Set your password" · "Confirm a change to your Cursor account" · "New login to your Grok Account"</div>
+<div class="note">Sunday at 11:24 AM ET, Cursor emailed a request to sign in to its desktop app or CLI, made from Chrome on macOS and located in Milton, Ontario; it takes effect only if the link in the email was confirmed. In the same minute Grok reported a login from a new IP address in Toronto, also Chrome on macOS. You were in Toronto before your flight and had sent the SDR Academy invitation sixteen minutes earlier, so both look like you; that is my reading, and the emails cannot confirm it. Saturday's Fly.io sign-up and first deploy (7:35 to 7:41 AM ET) is still without a yes from you. If any of the three was not you: for Fly.io use the set-password email to take the account, for Grok change the password, and for Cursor write to hi@cursor.com.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a2222796a550a69" target="_blank">Open Fly.io →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a2281f6b8e04af6" target="_blank">Open Cursor →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a2281f42b0d8044" target="_blank">Open Grok →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> PuckFinder production errors: Vercel alert, and PostHog's weekly digest</div>
+<div class="when">Thu Nov 26 and Mon Nov 30, 3:53 AM ET · buyerson · no recovery notice, fifth day</div>
+</div>
+<div class="subj">"High severity: 5xx errors increased on /__server" · "Weekly error digest for PuckFinder"</div>
+<div class="note">Vercel has sent nothing since Thursday's alert that failing requests rose from under 0.01% to 14.89%. PostHog's weekly digest arrived this morning: 1,040 exceptions in the week, down 22% on the week before, and 83.68% of sessions without a crash, which leaves about one session in six hitting an error. One issue first seen this week accounts for 261 of them, and 250 exceptions failed to ingest. The digest gives the issues no names, so I cannot say whether that new one is the Vercel alert. The puckfinder.app home page returned 200 for me at 5:02 this morning. Say "check PuckFinder" and I look at the logs and report before changing anything.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a219a1b63505c14" target="_blank">Open Vercel alert →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a22ba85618be4ce" target="_blank">Open PostHog digest →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Mauricio Gallardo (MCN), SR&amp;ED financial information</div>
+<div class="when">Fri Nov 20 · buyerson · third request, 35 days since the first</div>
+</div>
+<div class="subj">"Just checking in to see if you have any updates on the financial information."</div>
+<div class="note">Unchanged. He asked on Oct 26, Nov 9 and Nov 20 and none has a reply. He needs, for Oct 1, 2025 to Sep 30, 2026: gross salary, bonuses and taxable benefits per employee, vacation entitlements, start and end dates for anyone who did not work the full year, and each employee's province. A one-line reply with a date would stop the reminders while you are away. Say "draft Mauricio" and I write it for you to approve.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a178252dc9e3f71" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Carried, work accounts: Stripe key, Workspace mail alert, listing requests, vendor deadlines</div>
+<div class="when">Tue Nov 24 to Fri Nov 27 · buyerson and pricingsaas · nothing new from any of them in three days</div>
+</div>
+<div class="subj">Stripe: "A new secret key has been created for your PricingSaaS Inc. account."</div>
+<div class="note">Stripe's notice of a live key named "Pulse" (ending P3yE), created Friday at 7:21 AM ET, still needs a yes from you or the team that it was one of you. The YouTube invitation to the Willingness to Pay channel is still waiting. Google Workspace has sent no alert since Thursday's report that 31 of 31 messages through a smart host failed; I cannot tell whether that means the failures stopped. Gareth Bull of EmailOctopus is still waiting on whether listings can be bought, and ContractorRise and Nischay Joshi's VideoDB correction are unanswered. Supabase rates one table on puck-finder-staging as critical because Row-Level Security is off. Firecrawl turns off its v1 API on Thu Dec 10, and OpenAI ends API access to GPT-5 and its variants, o3 and o3-pro on Fri Dec 11.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a21cf4857f65351" target="_blank">Open Stripe →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a21c7c045464f0c" target="_blank">Open YouTube →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a217178d7263816" target="_blank">Open Workspace alert →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a21c5e632d6fdba" target="_blank">Open EmailOctopus →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a20e248435c8fa7" target="_blank">Open Supabase →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a20ec3d04b23e47" target="_blank">Open Firecrawl →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a20f913d3095786" target="_blank">Open OpenAI →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Thomas Egloff (interview) and Anand Rajaram (TextExpander)</div>
+<div class="when">Wed Nov 25 · pricingsaas · 5 days, no reply to either</div>
+</div>
+<div class="subj">You asked Thomas for days and times this week; you told Anand the release is live and offered a walkthrough</div>
+<div class="note">Neither wrote back over the US Thanksgiving weekend, and today is the first working day since you wrote. Nothing for you to do until they do. When Thomas names a time, Copenhagen is six hours ahead of Ottawa.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a1d60c7e41ea80a" target="_blank">Open Thomas →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a1cb75df2d6a7f4" target="_blank">Open Anand →</a>
+</div>
+</div>
+</div>
+
+<div class="conv fyi">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">FYI</span> Spending notices on pricingsaas: Google AI Studio cap, GitHub Actions budget, Anthropic cache</div>
+<div class="when">Sat Nov 28 to Mon Nov 30 · pricingsaas · two new</div>
+</div>
+<div class="subj">"Automatic spend cap applied to protect your inactive Gemini API project(s)"</div>
+<div class="note">Google AI Studio put a monthly spend cap on the Gemini project "pricing-explorer" on Sunday night because it had been inactive for more than 50 days; the email lists 142.41 CAD beside it. If anything is meant to start using that project again, the cap can be raised or removed in AI Studio. GitHub says the pricingsaas organisation has used 75% of its Actions budget for November; the budget resets tomorrow, so nothing is needed. Saturday's Anthropic notice that the prompt cache hit rate fell 89% week over week has had no follow-up and is still worth passing to whoever shipped the Pulse release.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a22a724c84f634d" target="_blank">Open AI Studio →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a22afca12ca40de" target="_blank">Open GitHub →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a221d87ce75c2b3" target="_blank">Open Anthropic →</a>
+</div>
+</div>
+</div>
+
+<div class="conv fyi">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">FYI</span> Joshua's schedule, Venn deposits, a sponsorship pitch</div>
+<div class="when">Sat Nov 28 to Sun Nov 29 · buyerson and pricingsaas</div>
+</div>
+<div class="subj">PuckFinder: "Nepean Raiders U18B-A: 2 schedule changes"</div>
+<div class="note">PuckFinder added three games for Joshua's U18B-A team in Smiths Falls on Dec 11 and 12 (times are in the agenda note) and recorded two weekend results: U18B-A lost 6-0 and U18B-D lost 4-0. A fourth payment reached the Buyerson Venn account on Sunday morning, $70 from Brad Botting, after Saturday's $90, $70 and $90; the emails do not say what they are for. Yuliya Litvinovich of ESA Digital Agency, who asked on Sunday about sponsorship options on PricingSaaS for her client Unlimit, has no reply yet. Rick Ralston's three valuation notes from Wednesday are still unread.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a228e948b90ea77" target="_blank">Open schedule changes →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a227a3473efeb9f" target="_blank">Open Venn →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a2260772e4d2f26" target="_blank">Open sponsorship pitch →</a>
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a21361f60c31ebe" target="_blank">Open Rick →</a>
+</div>
+</div>
+</div>
+
+<!-- ============== SECTION 4 · NEWS ============== -->
+<h2 class="bucket-head" id="ai-products">AI Products</h2>
+
+<details class="item">
+<summary>Google reverts an unannounced 4x quota charge for custom agents in its Antigravity CLI <span class="source-tag">GitHub · HN 633 · Nov 30</span><span class="teaser">A user measured it; the release notes had said nothing.</span></summary>
+<div class="body-news">
+<p>A GitHub issue opened on Nov 26 showed that from version 1.5.17 of Google's Antigravity command-line tool, running a custom agent used exactly four times the Gemini weekly and five-hour quota per token that version 1.5.16 did. The default agent was unchanged, and the release notes did not mention it. On Nov 30 a Google collaborator replied: "we initially made this change to combat abuse… analytics don't replace user feedback. We have reverted this change, no update required on your end."</p>
+<p>For you: a metering change that customers discover by measurement is the kind of pricing change PricingSaaS exists to catch, and this one never appeared on a pricing page.</p>
+<a class="source-link" href="https://github.com/google-antigravity/antigravity-cli/issues/1890" target="_blank">GitHub issue →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>A Google account ban blamed on Gemini use sets off a backlash; the owner later says it was a fraud flag <span class="source-tag">HN 579 · Nov 28–29</span><span class="teaser">The account is restored, and a migration site for 19 Google services reached the front page anyway.</span></summary>
+<div class="body-news">
+<p>Noah, a support engineer at Railway, posted on Nov 28 that his Google account had been banned. A post quoting him, calling on Google to "limit the blast radius of Gemini account bans", drew about 729,000 views. On Nov 29 he said the account was restored and gave the cause as a dormant account plus an activated gift trial that "tripped a few fraud signals", adding that "this was not directly related to my usage of the Antigravity products." A site named bannedfromgoogle.com, with guides for moving off 19 Google services, reached 571 points on Hacker News in the meantime.</p>
+<p>The original claim was wrong by its author's own account. What remains is the worry that one flag on an AI product can lock a person out of mail, documents and photos at once.</p>
+<a class="source-link" href="https://news.ycombinator.com/item?id=50687973" target="_blank">HN thread →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="ai-meta">AI Industry &amp; Meta</h2>
+
+<details class="item">
+<summary>Rumour that Anthropic holds a cryptanalysis result grows after a workshop panel title is edited; the host says much of it is wrong <span class="source-tag">HN 446 · GitHub · Nov 29</span><span class="teaser">Unconfirmed. One writer expects a statement as early as today.</span></summary>
+<div class="body-news">
+<p>This follows the items on Saturday and Sunday. A widely shared post by Andrew Curran says Anthropic presented results on Nov 17 at an invitation-only "Lattice Frontier Workshop" at MIT. The published schedule listed a 30-minute panel titled "Understanding the Anthropic results"; a commit to the schedule's GitHub repository dated Nov 29 changes that line to "Discussion". Curran says all 14 academic organisers and speakers are founding members of the Cryptography Incident Review Group and expects a statement "as early as Monday", which is his speculation. The workshop's host, Vinod Vaikuntanathan, wrote on Nov 29 that some of the speculation is "blown up, others flat out wrong".</p>
+<p>What is established is the schedule edit. Nobody involved has said what the results are, or that any encryption in use is affected.</p>
+<a class="source-link" href="https://news.ycombinator.com/item?id=50691466" target="_blank">HN thread →</a>
+<a class="source-link" href="https://github.com/zkpstandard/latticefrontier/commit/fc671dd0f4bb6ebe8156477cb852e426be9b2fe3" target="_blank">Schedule commit →</a>
+<a class="source-link" href="https://science.slashdot.org/story/26/11/29/0446218/as-ai-solves-more-math-problems-experts-wonder-if-ai-labs-are-sitting-on-cryptography-related-findings" target="_blank">Slashdot →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Jensen Huang faces three House committees on Tuesday and a public Senate Banking hearing on Thursday <span class="source-tag">Slashdot · Nov 30</span><span class="teaser">Members of both parties question his reinstatement.</span></summary>
+<div class="body-news">
+<p>According to PBS and ABC reporting summarised by Slashdot, Nvidia's chief executive sits for closed-door transcribed interviews with three House committees on Tuesday and testifies in public on Thursday. Rep. Jim Himes wants to know what he gave Alice Huang and "what influence went in the other direction". Sen. Pete Ricketts said Huang "has no credibility", and Rep. Michael McCaul called President Trump's intervention to reinstate him "a national security risk". This rests on Slashdot's summary; I did not read the PBS and ABC pieces.</p>
+<a class="source-link" href="https://news.slashdot.org/story/26/11/30/022228/nvidia-ceo-jensen-huang-faces-new-criticism-from-us-congressmen" target="_blank">Slashdot →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Paper: AI agents plant backdoors in vision-language models by editing the weights directly, with no training <span class="source-tag">arXiv · HN 231 · Nov 29</span><span class="teaser">Reported success of 93–100% on content moderation tasks.</span></summary>
+<div class="body-news">
+<p>"TrojanMaxxing", by Dabholkar, Patel, Polychronakis and Bagchi, has agents the abstract names as "Claude Opus 5.5 and Mythos 5.2" inspect a model's weights, make targeted edits and design a visual trigger a person would not notice. The authors report attack success of 93–100% on content moderation and 78–100% on text recognition, with the model's accuracy on normal inputs maintained. I read the abstract only.</p>
+<p>The practical point is for anyone who downloads open model weights: a tampered copy can pass ordinary accuracy checks.</p>
+<a class="source-link" href="https://arxiv.org/abs/2611.27425" target="_blank">arXiv →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>WSJ: the newsletter business is slowing; Substack's growth is down and Beehiiv missed its third-quarter target <span class="source-tag">TechCrunch · Nov 29</span><span class="teaser">Both have explored a sale.</span></summary>
+<div class="body-news">
+<p>TechCrunch's summary of a Wall Street Journal report says Substack's revenue growth is slowing and Beehiiv missed its third-quarter revenue target. Both have explored being acquired; Substack held talks with Elon Musk, and Microsoft is reported to be interested. Omeda's data shows open rates slipping from 34% to 33% since early 2025, and a Beehiiv report says AI tools scan more of publishers' work "but [send] very few readers back".</p>
+<p>For you: Good Better Best is published on Beehiiv, and Sunday's sponsorship enquiry is priced against this market.</p>
+<a class="source-link" href="https://techcrunch.com/2026/11/29/is-the-newsletter-business-slowing-down/" target="_blank">TechCrunch →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="innovation">Innovation &amp; Infra</h2>
+
+<details class="item">
+<summary>Three amateurs using Claude find a dwarf-planet candidate in public Rubin Observatory data <span class="source-tag">Scientific American · HN 366 · Nov 29</span><span class="teaser">About 590 km wide, on a 410-year orbit; Rubin's Solar System lead calls it probably real.</span></summary>
+<div class="body-news">
+<p>Joshua Wolk, Luke Farritor and Will DePue used AI-written code to search Rubin's commissioning images from April and May 2025, then matched about 50 billion candidate orbits against older archives and found the object in 13 images taken between 2013 and 2019. It is estimated at 590 km across (range 462 to 707 km), on a 410-year orbit between 32 and 79 times the Earth–Sun distance, and has been filed with the Minor Planet Center. Wolk says the model found a bug in the orbit code that unlocked the match. Mario Jurić, who leads Rubin's Solar System team, checked it and considers it probably real.</p>
+<a class="source-link" href="https://www.scientificamerican.com/article/amateur-astronomers-and-ai-spot-a-potential-dwarf-planet/" target="_blank">Scientific American →</a>
+<a class="source-link" href="https://www.joshuawolk.com/writing/claude-and-i-found-a-dwarf-planet-candidate" target="_blank">Wolk's write-up →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Essay: why a small EU host cannot sell a €1 email inbox under the NIS2 directive <span class="source-tag">jannis.io · HN 842 · Nov 29</span><span class="teaser">One day of paperwork, times 25 countries.</span></summary>
+<div class="body-news">
+<p>Jannis, who runs the Austrian Ghost host Magic Pages, built a mailbox service after 23 customers said they would pay €1 to €3 a month. He then found that NIS2 covers "publicly available electronic communications services" whatever the provider's size, and that email has counted as one since December 2020. The directive puts such a provider under the jurisdiction of every member state it serves, which for him means 25 registrations, each with its own incident reporting and IP-range updates. He puts the paperwork for one country at about a day; multiplying it is what stops him. It was the most-voted story on Hacker News in the window.</p>
+<a class="source-link" href="https://www.jannis.io/why-i-cant-sell-you-a-eur1-email-inbox/" target="_blank">jannis.io →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Update: SpaceX denies the report that Iran's military used Starlink and demands a retraction <span class="source-tag">TechCrunch · Nov 29</span><span class="teaser">Follows the Washington Post story in yesterday's brief.</span></summary>
+<div class="body-news">
+<p>SpaceX called the Washington Post report "patently false and grossly inaccurate" and said "we have no evidence either internally or from the Pentagon that Starlink was used by Iranian forces." A Pentagon spokesperson said they are "not aware of the existence" of the classified report the Post described. Rep. Jim Himes said the matter is "on the list of things that SpaceX needs to answer for."</p>
+<a class="source-link" href="https://techcrunch.com/2026/11/29/iran-reportedly-used-starlink-in-military-operations-against-u-s/" target="_blank">TechCrunch →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>More than half of WordPress sites run a PHP version that will be out of support by January <span class="source-tag">adamgreenough.net · HN 274 · Nov 28</span><span class="teaser">PHP 8.2, the second most used version, loses support on Dec 31.</span></summary>
+<div class="body-news">
+<p>Adam Greenough's analysis of WordPress.org statistics finds about a third of self-hosted sites already on unsupported PHP, with PHP 7.4 still on 14%. PHP 8.2 reaches end of life on Dec 31, which takes the share past half. Hosts may backport security patches, but plugins such as WooCommerce and Contact Form 7 are dropping the old versions.</p>
+<a class="source-link" href="https://adamgreenough.net/blog/wordpress-php-versions/" target="_blank">adamgreenough.net →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="newsletters">Newsletter Picks</h2>
+
+<details class="item">
+<summary>Lenny's Podcast: Simon Willison on "Coding is solved, now what do we do?" <span class="source-tag">Lenny's Newsletter · Nov 29</span><span class="teaser">He now thinks prompt injection may be solved, and says every engineer needs a marketing co-founder.</span></summary>
+<div class="body-news">
+<p>Simon Willison returns for a second appearance. He has been a software engineer for 27 years and says the job changed more in the past year than in the rest of his career combined. The listed topics: his predictions for 2027 and how last year's held up; "AI mania", the state of being unable to put the tools down; "deep blue", the existential unease among engineers and mathematicians; how AI cracked game development; why he now thinks prompt injection may be solved, which he had thought impossible; and why every engineer now needs a marketing co-founder.</p>
+<p>This rests on the public show notes, which give the topics and not his arguments; the written takeaways are for paid subscribers. The issue is in your buyerson and pricingsaas inboxes.</p>
+<a class="source-link" href="https://www.lennysnewsletter.com/p/coding-is-solvednow-what-do-we-do" target="_blank">Lenny's Newsletter →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>AI Daily Brief: the personal software people are building with AI <span class="source-tag">AI Daily Brief · Nov 29</span><span class="teaser">Fourteen examples, and what keeps a self-built tool working once coworkers rely on it.</span></summary>
+<div class="body-news">
+<p>The Sunday long episode looks at people building software fitted to how they work, among them a CRM that updates itself from emails and meetings and a studio built around a single podcast. From 14 examples it covers how to spot a recurring task worth building a tool around and what it takes to keep the tool working when others depend on it. I have the episode description only; the audio is free.</p>
+<a class="source-link" href="https://creators.spotify.com/pod/profile/nlw/episodes/The-Personal-Software-People-Are-Actually-Building-With-AI-e3t75sd" target="_blank">AI Daily Brief →</a>
+</div>
+</details>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Checked, nothing new or left out: Stratechery, Platformer, Latent Space, Ben's Bites, MKT1, Growth Unhinged, Product Compass and Astral Codex Ten have published nothing since the posts covered last week. Every's Sunday Context Window re-lists two posts that ran on Nov 25; its one new note is that Every's guide to AI adoption gained two levels, in which teams of agents compete and the contest is rerun many times to rule out luck. No model launch appeared on Hacker News, TechCrunch or Slashdot in the window. Left out as off-topic, below the bar or outside the rules: a roundup of four chip-smuggling prosecutions from an outlet I do not know, October's rise in US electric-vehicle sales, CNN on North Korea's hacking units, the closure of the coding startup Rocket, a drone incident at RAF Lakenheath, and several stories published before the window.</p>
+
+<footer>
+Generated by Morgan · 2026-11-30 05:04 ET · Sources: gog (buyerson + pricingsaas calendars including the PuckFinder feed, both work inboxes), Mission Control (raw API), Hacker News, Slashdot, TechCrunch, GitHub, arXiv, Scientific American, jannis.io, adamgreenough.net, Lenny's Newsletter, AI Daily Brief; also checked Stratechery, Platformer, Latent Space, Astral Codex Ten, Ben's Bites, MKT1, Every, Growth Unhinged, Product Compass · Personal calendars and personal inbox NOT read (gog invalid_grant day 93; claude.ai Calendar and Gmail connectors need reconnecting) · Permalink: <a href="https://johnkotowski.github.io/daily-brief/2026-11-30.html">johnkotowski.github.io/daily-brief/2026-11-30.html</a> · <a href="archive.html">Archive</a>
+</footer>
+
+</div>
+</body>
+</html>
