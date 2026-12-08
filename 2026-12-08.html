@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-08</title>
+<style>
+  :root { --cream:#f4f9fd; --ink:#152230; --rust:#1fa1ff; --rust-dark:#0772c0; --olive:#0fb5c0; --sand:#dde9f3; --slate:#4a5b6e; --rule:#c2d4e3; --ocean:#0b5786; --gold:#d18b1f; --green:#1b7a3e; --amber:#c68514; --red:#b8453a; }
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--cream); color:var(--ink); margin:0; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .container { max-width: 720px; margin: 0 auto; padding: 18px 16px 60px; }
+  header.brief-head { padding: 10px 0 18px; border-bottom: 2px solid var(--rust); margin-bottom: 16px; }
+  header.brief-head h1 { font-size: 24px; margin: 0 0 2px; color: var(--rust-dark); letter-spacing: -0.01em; }
+  header.brief-head .sub { font-size: 13px; color: var(--slate); margin: 0; }
+  nav.section-nav { background: var(--sand); border-radius: 6px; padding: 10px 12px; margin: 0 0 18px; font-size: 12px; position: sticky; top: 4px; z-index: 10; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  nav.section-nav a { color: var(--rust-dark); text-decoration: none; margin-right: 14px; font-weight: 600; display: inline-block; }
+  h2.bucket-head { font-size: 16px; color: var(--rust-dark); margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* AGENDA */
+  .agenda { display: flex; flex-direction: column; gap: 6px; }
+  .agenda-item { display: flex; gap: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .agenda-item .time { flex: none; width: 92px; font-weight: 700; color: var(--rust-dark); font-size: 13px; }
+  .agenda-item .body { flex: 1; min-width: 0; }
+  .agenda-item .title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .agenda-item .meta { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .agenda-item .cal-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--sand); color: var(--slate); margin-left: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.05em; }
+  .agenda-conflict { border-left: 3px solid var(--red); background: #fdf2f2; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-conflict strong { color: var(--red); }
+  .agenda-note { border-left: 3px solid var(--amber); background: #fdf8ec; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* TASKS */
+  h3.task-group { font-size: 13px; color: var(--slate); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .task { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .task .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .task .title { font-weight: 700; font-size: 14px; }
+  .task .due { font-size: 11px; color: var(--slate); flex: none; }
+  .task .due.overdue { color: var(--red); font-weight: 700; }
+  .task .chip { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; color: #fff; }
+  .task.in-progress .chip { background: var(--amber); }
+  .task.human-in-loop .chip { background: var(--gold); color: var(--ink); }
+  .task.review .chip { background: var(--olive); }
+  .task.ready .chip { background: var(--slate); }
+  .task .prio { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; border: 1px solid var(--red); color: var(--red); }
+  .task .next { font-size: 13px; margin-top: 6px; }
+  .task a.task-link { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .task a.task-link:hover { text-decoration: underline; }
+  .task-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* CONVERSATIONS */
+  .conv { display: flex; gap: 10px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position: relative; }
+  .conv .flag { flex: none; width: 4px; align-self: stretch; border-radius: 2px; }
+  .conv.followup .flag { background: var(--amber); }
+  .conv.action .flag { background: var(--red); }
+  .conv.fyi .flag { background: var(--olive); }
+  .conv .main { flex: 1; min-width: 0; }
+  .conv .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .conv .who { font-weight: 700; font-size: 14px; }
+  .conv .when { font-size: 11px; color: var(--slate); flex: none; }
+  .conv .subj { font-size: 13px; color: var(--slate); margin-top: 2px; }
+  .conv .note { font-size: 13px; margin-top: 6px; }
+  .conv .badge { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; color: #fff; vertical-align: middle; }
+  .conv.followup .badge { background: var(--amber); }
+  .conv.action .badge { background: var(--red); }
+  .conv.fyi .badge { background: var(--olive); }
+  .conv a.open-thread { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .conv a.open-thread:hover { text-decoration: underline; }
+
+  /* NEWS */
+  details.item { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0; margin: 8px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  details.item summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 15px; line-height: 1.35; list-style: none; position: relative; padding-right: 30px; }
+  details.item summary::-webkit-details-marker { display: none; }
+  details.item summary::after { content: '+'; position: absolute; right: 14px; top: 12px; color: var(--rust); font-weight: 400; font-size: 18px; transition: transform 0.2s; }
+  details.item[open] summary::after { content: '−'; }
+  details.item summary .source-tag { display: inline-block; background: var(--sand); color: var(--slate); font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  details.item summary .teaser { display: block; font-weight: 400; font-size: 13px; color: var(--slate); margin-top: 4px; line-height: 1.4; }
+  details.item .body-news { padding: 0 14px 14px; }
+  details.item .body-news p { margin: 6px 0 10px; font-size: 14px; }
+  details.item .body-news a.source-link { display: inline-block; background: var(--rust); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  details.item .body-news a.source-link:hover { background: var(--rust-dark); }
+
+  footer { font-size: 11px; color: var(--slate); margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--rule); text-align: center; }
+  footer a { color: var(--rust-dark); }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="brief-head">
+<h1>Daily Brief</h1>
+<p class="sub">Tuesday, December 8, 2026 · Light day: Weekly Scrum at 8:00 AM and Mark's game in Perth at 7:00 PM, no overlaps · Chris asks you to check a share-certificate error with James Smith · Ulrik set a $30,000 plan for the payroll gap, which by my arithmetic still leaves about $1,375 · Firecrawl v1 turns off Thursday morning · personal calendar was read today; personal inbox still could not be read · no brief shipped yesterday, so the news covers two days</p>
+</header>
+
+<nav class="section-nav">
+<a href="#agenda">Today's Agenda</a>
+<a href="#tasks">Tasks</a>
+<a href="#conversations">Conversations</a>
+<a href="#ai-products">AI Products</a>
+<a href="#ai-meta">AI Industry</a>
+<a href="#innovation">Innovation</a>
+<a href="#newsletters">Newsletters</a>
+</nav>
+
+<!-- ============== SECTION 1 · TODAY'S AGENDA ============== -->
+<h2 class="bucket-head" id="agenda">Today's Agenda · Tue Dec 8</h2>
+
+<div class="agenda">
+
+<div class="agenda-item">
+<div class="time">8:00 AM<br><span style="font-weight:400;">to 8:30</span></div>
+<div class="body">
+<div class="title">Weekly Scrum <span class="cal-tag">work · pricingsaas</span></div>
+<div class="meta">The same meeting also sits on the Willingness to Pay calendar at 2:00 PM Copenhagen time. It is one event, not two.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">7:00 PM<br><span style="font-weight:400;">to 8:30</span></div>
+<div class="body">
+<div class="title">Mark · Nepean Raiders U14B White at Perth Lanark Wings <span class="cal-tag">kids · puckfinder feed</span></div>
+<div class="meta">Away game at Perth &amp; District Community Arena. The feed marks the end time as approximate and gives no arrival time. Perth is roughly an hour from home by my estimate, which I did not check against a map, so plan to leave around 5:15 to 5:30 PM.</div>
+</div>
+</div>
+
+</div>
+
+<div class="agenda-note">
+<strong>No conflicts today.</strong> Nothing overlaps, and no squash game is on any calendar.<br>
+<strong>Wed Dec 9:</strong> Lily's Girls Pathways session 7:00 to 8:00 AM at Walter Baker. A "do not book" block covers 8:00 AM to 6:15 PM on the pricingsaas calendar, with "Rick" inside it at 11:00 AM. The block may be the First Aid and CPR C course you mentioned to Doris; I cannot confirm that, and on Sunday I saw no booking for it. Lily's Wildcats U13BB practice is 4:15 to 5:15 PM at Minto, arrival 3:45, which falls inside the block, so she needs another driver if you are on the course.<br>
+<strong>Thu Dec 10:</strong> Marketing Strategy Weekly 8:30 to 10:00 AM (Rob retitled and moved it on Monday). Three kids' events land between 7:00 and 9:15 PM: Mark's home game against Casselman-Embrun at 7:00 at Walter Baker, Joshua's CanPowerSkate 7:00 to 7:50 at Howard Darwin, then Joshua's U18B-A game at 8:15 at Minto South. That is two drivers at 7:00, and 25 minutes for Joshua to get from Darwin to Minto.<br>
+<strong>Deadlines:</strong> Firecrawl turns off its v1 API on Thu Dec 10 at 10:00 AM ET. Zuleta's November source deductions ($3,571.06) are due to CRA on Tue Dec 15.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 6px 0 0;">1 work event today. Read live at 5:00 AM ET: the buyerson and pricingsaas accounts through gog (includes the Willingness to Pay calendar and the PuckFinder feed), and all seven personal-side calendars through the claude.ai Calendar connector (primary, Family, SSHD AAA 2013, Wildcats U11B, Snipers U11 AAA, PuckFinder, Holidays in Canada). The personal primary and Family calendars are empty today; I confirmed the connector is reading them by pulling last week's SK949 flight and Thursday's CanPowerSkate entry through the same path. gog for the personal account still returns invalid_grant (day 101); <code>gog auth login</code> would restore it.</p>
+
+<!-- ============== SECTION 2 · MISSION CONTROL TASKS ============== -->
+<h2 class="bucket-head" id="tasks">Mission Control · Open Tasks</h2>
+<p class="task-empty">🟢 No open tasks on the board. In progress, blocked, review and ready all came back empty (raw API, HTTP 200 on all four, Tuesday 05:03 ET). Things I can take if you say "track it": finding what still calls Firecrawl's v1 API before Thursday, a draft note to James Smith about the share certificate, a reply to Nicole confirming who has bank access, and a holding reply to Mauricio.</p>
+
+<!-- ============== SECTION 3 · CONVERSATIONS ============== -->
+<h2 class="bucket-head" id="conversations">Active Conversations · Last 7 Days</h2>
+
+<div class="agenda-conflict">
+<strong>⚠️ Personal inbox not read today.</strong> gog for the personal account returns invalid_grant and the claude.ai Gmail connector asked for a new sign-in, so everything below comes from the two work inboxes. Two personal items were open when I last read that inbox on Sunday and I cannot see whether they moved: Doris Fortin's trainer question, where you had said you could take Intermediate First Aid with CPR C on Wednesday Dec 9, which is tomorrow; and the SDR Academy invoice for Lily's Team Ontario spot.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 0 0 12px;">
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--red); color:#fff;">Action</span> needs something concrete from you &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--amber); color:#fff;">Follow-up</span> ball is in play, watch it &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--olive); color:#fff;">FYI</span> informational only</p>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Christopher Truce and Ulrik (Willingness to Pay), minute book</div>
+<div class="when">Tue Dec 8, 4:07 AM ET · pricingsaas · new overnight</div>
+</div>
+<div class="subj">"Perhaps you can check with James John?"</div>
+<div class="note">Chris found a mismatch in the post-transaction minute book and asks you to take it to James Smith. The transfer resolution and the registers show WTP holding 9,807,692 shares (your 6,375,000 plus Rob's 3,432,692), which with VC-4's 2,451,923 makes the full 12,259,615. He believes the share certificate has a typo, and notes the copy in the minutes is unsigned and its back still cites the shareholders' agreement that was terminated. Separately, Chris says there are three directors since Sep 30 (Ulrik, you and Chris) and offered to resign; Ulrik replied that he is happy with two. If that is the decision, Chris's resignation is a second item for James. Say "draft James" and I write the note for your approval.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a1a25e12f5cfa1e" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Micah Stairs (Firecrawl), v1 API shuts down Thursday</div>
+<div class="when">Thu Dec 3, 9:00 AM ET · pricingsaas · 2 days left</div>
+</div>
+<div class="subj">"Your team still calls Firecrawl v1, which shuts down December 10"</div>
+<div class="note">From Thursday Dec 10 at 15:00 UTC (10:00 AM ET), requests to api.firecrawl.dev/v1 return HTTP 410. The fix is to point requests at /v2; the migration guide is linked in the email. Nothing in the mail shows this has been done. Say "track Firecrawl" and I find the callers in the repos.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a23c349bbba0da0" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Nicole Høyer (Willingness to Pay), bank account access</div>
+<div class="when">Thu Dec 3, 7:30 AM ET · pricingsaas · 5 days, no reply</div>
+</div>
+<div class="subj">"PricingSaaS bank account"</div>
+<div class="note">Nicole listed four people who need viewer access: herself, Ulrik, Romain and tina@processer.dk. You told Ulrik on Friday that Romain and Nicole were already invited to Venn. I cannot confirm Tina from the mail, and this matters more since this morning: Ulrik named Tina Sørensen as the person handling finances from now on. Invite Tina if she is missing, then answer Nicole so she can close it.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a23be3192c902d4" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Lizeth Garcia (Zuleta), November source deductions</div>
+<div class="when">Wed Dec 2, 3:15 PM ET · buyerson · due Dec 15</div>
+</div>
+<div class="subj">"Source Deduction November 2026"</div>
+<div class="note">Payroll remittance for November: $3,571.06 to CRA on gross payroll of $15,000 for two employees. Lizeth's email gives no due date; the regular remitter deadline is Tuesday Dec 15, one week from today. The message is still unread and I see no payment confirmation in the buyerson inbox.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a23865e1eb89754" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Ulrik and Christopher Truce (Willingness to Pay), payroll shortfall</div>
+<div class="when">Tue Dec 8, 4:04 AM ET · pricingsaas · new overnight</div>
+</div>
+<div class="subj">"PricingSaaS cash flow: payroll shortfall"</div>
+<div class="note">Your Monday note put the gap at $31,375: $19,000 cash against $50,375 for payroll and operating costs. Chris suggested WTP pay the overdue $10,000 invoice and top up the remaining $21,375 under the SPA funding mechanism. Ulrik chose a different split: pay the overdue $10,000, pay the next $10,000 early, and add $10,000 as capital, $30,000 in total, and he asked Tina Sørensen to set it up. My arithmetic, not his: $19,000 plus $30,000 is $49,000, about $1,375 under the $50,375 you need unless Nue.io's $15,000 arrives first, and the end-of-month invoice will already be spent. Ulrik also wants one USD payment to PricingSaaS each month, with $7,000 for operating costs. Worth a one-line reply confirming the amount and when Tina will send it.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a251657c39f8eef" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Angela Paulo (Zuleta), HST review and refunds</div>
+<div class="when">Mon Dec 7, 11:22 AM ET · pricingsaas · 1 day silent</div>
+</div>
+<div class="subj">"GST Audit - PricingSaaS"</div>
+<div class="note">You asked Angela on Monday whether the CRA review of the Q2 return has moved since she sent everything on Oct 10, and when to expect the Q2 refund ($11,498.12) and the Q3 refund ($11,233.81, filed Nov 2). No reply yet. These refunds are the "about $15,500 USD" line in your payroll note, so her answer feeds the cash forecast Tina is building.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a0824270823a3aa" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Anand Rajaram (TextExpander), connector details sent</div>
+<div class="when">Thu Dec 3, 4:23 PM ET · pricingsaas · 5 days silent</div>
+</div>
+<div class="subj">"Anand &lt;&gt; John (Agent Discussion)"</div>
+<div class="note">You sent Anand what Pulse reads from Mixpanel and Paddle (read-only on both, an Analyst service account on one Mixpanel project, a read-only Paddle key) plus a sample report for his IT team. He has not replied. A short check-in tomorrow is reasonable.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a1cb75df2d6a7f4" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Yuliya Litvinovich (ESA Digital), paid placement for Unlimit</div>
+<div class="when">Thu Dec 3, 7:42 PM ET · pricingsaas · second note, 5 days</div>
+</div>
+<div class="subj">"Sponsorship options on PricingSaaS for Unlimit"</div>
+<div class="note">Yuliya's agency represents Unlimit, a payment provider, and asks whether you accept sponsored placements in existing articles or the newsletter, and at what rates. She wrote on Nov 29 and again on Thursday; nobody has answered. A rate card or a no both close it.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a2260772e4d2f26" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Still unanswered and now older than seven days: Mauricio Gallardo's request for Buyerson's SR&amp;ED financials (four messages since Oct 26, latest Nov 30) and Oliver's cookie-banner question (Nov 30). Closed and not shown: Thomas Egloff's call was on Monday's calendar, and you answered Zeyad at Ideogram. Left out as cold pitches: link-exchange, ad-placement and affiliate requests from six senders.</p>
+
+<!-- ============== SECTION 4 · NEWS ============== -->
+<div class="agenda-note">
+<strong>Two days of news.</strong> Monday's brief did not ship (the 5:00 AM run stopped on a usage limit), so this covers Sunday Dec 6 to this morning. The cryptography story from last week has a second chapter: Reuters reports the NSA is weighing limits on AI-assisted cryptography research. Security is the other theme, with two old Linux kernel bugs, a maximum-severity TeamViewer flaw and a 273-million-customer DoorDash breach.
+</div>
+
+<h2 class="bucket-head" id="ai-products">AI Products</h2>
+
+<details class="item">
+<summary>Cohere releases Transcribe 2 and a 450M-parameter Nano version under Apache 2.0 <span class="source-tag">Cohere · TechCrunch · HN 363 · Dec 7</span><span class="teaser">Open speech recognition that Cohere says beats ElevenLabs Scribe v3.</span></summary>
+<div class="body-news">
+<p>Transcribe 2 stays at 2 billion parameters with a lower word error rate. Cohere claims the top open-model position on the Open ASR Leaderboard and says it beats ElevenLabs Scribe v3; those are the company's claims, not independent tests. New features are word-level timestamps, automatic language detection, and verbatim and clean modes. Weights are on Hugging Face and it already works in Superwhisper, Handy and Spokenly. The Nano version is aimed at phones and laptops.</p>
+<p>Why it matters: a Canadian lab has made open transcription competitive with paid APIs, and it runs locally, which removes a per-minute cost from any product that handles calls or meetings.</p>
+<a class="source-link" href="https://cohere.com/blog/transcribe-2" target="_blank">Cohere →</a>
+<a class="source-link" href="https://techcrunch.com/2026/12/07/cohere-updates-its-open-source-transcription-model-launches-a-nano-version/" target="_blank">TechCrunch →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Two essays: local models are "good enough now", and reef scientists are building their own tools with Claude <span class="source-tag">potluria.com · fig.blue · HN 633 and 565 · Dec 6–7</span><span class="teaser">Capable models are spreading past paid APIs and past developers.</span></summary>
+<div class="body-news">
+<p>In the first, the author says he dropped his Claude subscription after Qwen3.8-27B. His argument is that quantised models on a 24GB graphics card, which he prices at around $1,000, now handle vision and more than 200,000 tokens of context and cover nearly all his tasks. This is one person's experience, not a benchmark.</p>
+<p>In the second, reef conservationists with no coding background use Claude to build tagging tools and run open models over dive footage. The author's advice to software vendors: be the system of record and have a good API, because customers will build the rest themselves. Neither page carries a publish date; the dates are when they reached Hacker News.</p>
+<a class="source-link" href="https://www.potluria.com/blog/local-models-are-good-enough-now" target="_blank">Local models →</a>
+<a class="source-link" href="https://fig.blue/posts/they-are-vibecoding-in-the-field/" target="_blank">Vibecoding in the field →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="ai-meta">AI Industry &amp; Meta</h2>
+
+<details class="item">
+<summary>Reuters: the NSA is weighing restrictions on AI-assisted cryptography research <span class="source-tag">Reuters via HN 475 · AI Daily Brief · Latent Space · Dec 6–7</span><span class="teaser">A follow-on to last week's advisory; browsers now have dates for dropping P-256.</span></summary>
+<div class="body-news">
+<p>I could not open the Reuters article, so this rests on a passage quoted in the Hacker News thread: the possible rules include "steps to limit the ability of commercial AI users to find weaknesses in cryptographic algorithms", according to unnamed sources. Commenters mention a security-clearance requirement for this kind of work; I could not confirm that from the article.</p>
+<p>Two newsletters add detail I did read. AI Daily Brief reports that the labs' joint statement places the weaknesses "in the underlying mathematics", with no immediate public threat, and that the move to post-quantum encryption has been pulled forward to the first half of 2027. Latent Space reports that Chrome and Edge plan to stop trusting P-256 certificate chains on March 15, 2027 and that Windows drops P-256 roots on February 23; P-256 is in 43% of recently issued certificates. Stratechery also wrote on this on Monday, but only one sentence is public.</p>
+<p>Why it matters: if the certificates on pricingsaas.com or Buyerson's apps use P-256, they will need reissuing before those dates. Most hosts will handle it, but it is worth a check.</p>
+<a class="source-link" href="https://news.ycombinator.com/item?id=50787397" target="_blank">HN thread (Reuters) →</a>
+<a class="source-link" href="https://aidailybrief.beehiiv.com/p/ai-reignites-the-fight-over-who-controls-encryption" target="_blank">AI Daily Brief →</a>
+<a class="source-link" href="https://latent.space/p/ainews-top-100-papers-of-2026-and-neurips-2026-field-report/" target="_blank">Latent Space →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Tencent says its Hy4 model solved 65 of 140 open maths problems and published every attempt <span class="source-tag">Tencent (GitHub) · HN 976 · Dec 6</span><span class="teaser">All 416 runs released, failures included, plus an open-source prover.</span></summary>
+<div class="body-news">
+<p>Tencent's results repository reports 52 solutions from the Hy4 model and 13 more from its HyProver agent on a 140-problem benchmark. It releases all 416 Hy4 runs, and each result comes with an artifact that can be checked. Comments quoting Tencent's announcement, which I could not load, say failed attempts are included and that one result is a breakthrough on a 65-year-old geometry problem. The claims are Tencent's own.</p>
+<p>Two other maths claims appeared in the same 48 hours. An anonymous Lean proof of resolution of singularities was posted, described in comments as about 4.5 million lines on a problem open for roughly 60 years; I could not read the primary page. Kim Morrison wrote that the smooth four-dimensional Poincaré conjecture "is apparently false", with one of two proof routes checked in Lean so far.</p>
+<p>Why it matters: a Chinese lab is publishing full reasoning traces, which US labs do not, and machine-checkable proofs are letting unreviewed results be taken seriously within hours.</p>
+<a class="source-link" href="https://github.com/Tencent-Hunyuan/Hyra-results" target="_blank">Tencent results →</a>
+<a class="source-link" href="https://news.ycombinator.com/item?id=50790089" target="_blank">HN: singularities proof →</a>
+<a class="source-link" href="https://kim-em.github.io/blog/2026-12-5-the-smooth-4d-poincar-conjecture-is-apparently-false/" target="_blank">Kim Morrison →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Nvidia's non-public 2020 agreement with Chinese regulators over Mellanox comes under scrutiny <span class="source-tag">TechCrunch · Slashdot · Dec 7–8</span><span class="teaser">It promised Mellanox's key technology would not move to the US.</span></summary>
+<div class="body-news">
+<p>TechCrunch reports that to win China's approval for the $6.9 billion Mellanox purchase, Nvidia accepted provisions that were not made public, including that Mellanox's critical technology would not be moved to the United States. DeepSeek's own technical report describes using eight Mellanox network cards per node to make up for the limits of export-compliant Nvidia chips. Nvidia did not comment. Slashdot, quoting CBS News, says Nvidia's chief counsel acknowledged the agreement to Congress last week.</p>
+<p>Why it matters: it suggests export controls on chips were partly offset by unrestricted networking hardware. This is separate from the late filing and the Huang inquiry covered on Sunday.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/07/nvidias-secret-deal-with-beijing-regulators-helped-chinese-ai-labs-catch-up/" target="_blank">TechCrunch →</a>
+<a class="source-link" href="https://news.slashdot.org/story/26/12/08/0120218/inside-nvidias-secret-agreement-with-beijing-hidden-from-the-us-until-last-week" target="_blank">Slashdot →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Adobe: shoppers sent by AI assistants converted 72% better than other traffic on Cyber Monday <span class="source-tag">Slashdot · Dec 7</span><span class="teaser">In March 2025 the same traffic converted 38% worse.</span></summary>
+<div class="body-news">
+<p>Adobe Analytics put Cyber Monday online spending at $15.6 billion, up 9.5%. Traffic from AI assistants to US retail sites rose 91% from last year, converted 72% better than other traffic and brought 103% more revenue per visit. A year ago the advantage was 17%. A separate analysis quoted in the summary argues that the comparing now happens in a chat window the store never sees, so store analytics record only the last step. I read Slashdot's summary, not Adobe's report.</p>
+<p>Why it matters: buyers are arriving with the decision already made. For PricingSaaS, that raises the value of being the pricing source an assistant reads, and it weakens any attribution that only sees the final click.</p>
+<a class="source-link" href="https://tech.slashdot.org/story/26/12/07/2144254/ai-referred-shoppers-had-72-higher-conversion-rates-on-cyber-monday" target="_blank">Slashdot →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="innovation">Innovation &amp; Infra</h2>
+
+<details class="item">
+<summary>Two long-lived Linux kernel bugs disclosed: a TCP port takeover and an IPv6 firewall bypass <span class="source-tag">oss-security · Orca Security · HN 624 and 275 · Dec 7</span><span class="teaser">Both affect nearly every Linux server; one dates from 2006.</span></summary>
+<div class="body-news">
+<p>The first (CVE-2026-143532, severity 7.8) lets any unprivileged user or sandboxed app take over a TCP port that another process is listening on and receive its traffic. It affects kernels from 4.11, released in 2017, to 7.4-rc3. Fixes are in 6.1.194, 6.6.164, 6.12.121, 6.18.67 and 7.3.8, and there is no clean workaround.</p>
+<p>The second (CVE-2026-139281, severity 9.1) needs no login: crafted IPv6 packets can slip past stateful iptables and nftables rules. It has been present since 2006 and was found by France's ANSSI. No public exploit exists yet; Orca lists Debian 12 and 13 and Ubuntu as still vulnerable.</p>
+<p>Why it matters: anything you run on your own Linux hosts needs a kernel update. Managed platforms such as Vercel and Supabase patch on their side.</p>
+<a class="source-link" href="https://www.openwall.com/lists/oss-security/2026/12/07/3" target="_blank">oss-security →</a>
+<a class="source-link" href="https://agus.red/writeups/tcp-port-hijack/" target="_blank">Port hijack write-up →</a>
+<a class="source-link" href="https://orca.security/resources/blog/21-year-old-linux-kernel-flaw-enables-firewall-bypass-via-crafted-ipv6-packets/" target="_blank">Orca Security →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>TeamViewer discloses a maximum-severity flaw that allows remote takeover without a login <span class="source-tag">TeamViewer · Slashdot · HN 555 · Dec 7</span><span class="teaser">Update to 15.84.7 on any machine that has it installed.</span></summary>
+<div class="body-news">
+<p>TeamViewer's bulletin rates CVE-2026-125690 at 10.0. It came in through the bug bounty programme, technical details are withheld, and the company says it has seen no exploitation. The fix is version 15.84.7 on desktop, with 15.64.12 and 14.7.48883 for older lines. As a stopgap on TeamViewer's servers, unpatched devices accept connections only from partners that have connected before.</p>
+<p>Why it matters: TeamViewer sits on many family and office computers, often forgotten. If it is on any machine at home, update or remove it.</p>
+<a class="source-link" href="https://www.teamviewer.com/en/resources/trust-center/security-bulletins/tv-2026-1017/" target="_blank">TeamViewer bulletin →</a>
+<a class="source-link" href="https://it.slashdot.org/story/26/12/07/2032210/max-severity-teamviewer-bug-chain-gives-attackers-rce" target="_blank">Slashdot →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>DoorDash breach exposes names, phone numbers and delivery addresses of more than 273 million customers <span class="source-tag">TechCrunch · HN 557 · Dec 7</span><span class="teaser">DoorDash says the attackers used AI tools to get in.</span></summary>
+<div class="body-news">
+<p>Have I Been Pwned obtained data from a November breach covering names, email addresses, phone numbers and drop-off addresses. DoorDash said the attackers "used AI tools to gain access" through a vulnerability it has since patched; it did not say what the vulnerability was and did not confirm the count.</p>
+<p>The same day, LG Energy Solution said a cyberattack on Sunday stopped all 15 of its battery plants; TechCrunch reports 13 were running again by Tuesday morning in Korea.</p>
+<p>Why it matters: if the family has a DoorDash account, the home address is probably in that data. Expect better-targeted phishing by text and email.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/07/doordash-data-breach-leaks-over-273m-users-addresses/" target="_blank">TechCrunch: DoorDash →</a>
+<a class="source-link" href="https://techcrunch.com/2026/12/07/lgs-battery-business-resumes-partial-production-after-cyberattack/" target="_blank">TechCrunch: LG →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="newsletters">Newsletter Picks</h2>
+
+<details class="item">
+<summary>Growth Unhinged: B2B ad budgets are moving to Meta, and Clay pays $10 a lead there against $25 on LinkedIn <span class="source-tag">Kyle Poyar · Dec 6</span><span class="teaser">The method is bringing your own account list and not leading with a demo.</span></summary>
+<div class="body-news">
+<p>Clay uploads its top-tier CRM accounts enriched with personal email addresses, which lifts Meta's match rate from roughly 20% to between 50% and 80%. It excludes its own ecosystem, which used to waste about 20% of budget, and feeds conversion events back to Meta, moving from qualified lead to closed deal. Spend is 70% webinars, 10% lead magnets and about 20% demo requests. Reps are alerted to call inbound leads within the hour.</p>
+<p>Caveat: the issue is sponsored by Clay and Poyar discloses that he is a Clay partner.</p>
+<p>Why it matters: PricingSaaS has a defined account list and content that works as a lead magnet, which is the setup this depends on.</p>
+<a class="source-link" href="https://www.growthunhinged.com/p/b2b-meta-ad-playbook" target="_blank">Growth Unhinged →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Latent Space: stop blaming "taste" and find the bottleneck; every AI failure is bound by intelligence, efficiency, context or throughput <span class="source-tag">swyx · Dec 6</span><span class="teaser">More AI-written pull requests into a review bottleneck make cycle time worse.</span></summary>
+<div class="body-news">
+<p>This is the essay version of swyx's AI Engineer Sydney keynote. It starts from the gap between AI spending and measured return, citing Goldman and Fed estimates of a 0.1% lift to GDP in 2026. Borrowing from the Theory of Constraints, he argues that most constraints are policies, not physical limits, and that flooding a bottleneck with generated work lengthens the queue. His practical point: giving agents feedback from their own performance logs does more than adjusting prompts or tooling.</p>
+<p>Why it matters: a usable way to work out why an agent or AI feature is underdelivering before paying for a bigger model.</p>
+<a class="source-link" href="https://latent.space/p/aisys/" target="_blank">Latent Space →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>AI Daily Brief: OpenAI tells staff to prioritise revenue over user growth; Gemini 4 Neon is winning business defaults on price <span class="source-tag">NLW · Dec 7</span><span class="teaser">Replit made Neon its default across most of its business.</span></summary>
+<div class="body-news">
+<p>According to the episode notes, a Greg Brockman memo tells staff to prioritise "time-discounted revenue" over weekly active users ahead of the IPO, following a Wall Street Journal report that revenue has been flat for two months at about a $50 billion annual rate. On Google's side, Replit has made Gemini 4 Neon its default for most uses, Sundar Pichai says it reached 100 trillion API tokens 50% faster than any earlier Google model, and AI Ultra subscriptions have more than doubled. I read the notes, not the audio or the memo.</p>
+<p>Why it matters: the largest AI vendor is treating free users as a cost while a cheaper model takes enterprise defaults. Both shift the token costs and price anchors under AI product pricing, which is PricingSaaS's subject.</p>
+<a class="source-link" href="https://aidailybrief.beehiiv.com/p/ai-reignites-the-fight-over-who-controls-encryption" target="_blank">AI Daily Brief →</a>
+</div>
+</details>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Checked, nothing new or left out: Platformer and Ben's Bites have published nothing since Dec 1, MKT1 nothing since Dec 2, Product Compass nothing since Nov 28. Stratechery's Monday post on encryption is paid apart from one sentence. Lenny's two new posts (forward deployed engineers at Serval; two basketball coaches building an AI assistant coach) are mostly behind the paywall. Also new and not given a card: Every on turning power users' private AI skills into a shared company library, Astral Codex Ten testing the "multiple stage fallacy" with Claude, Tesla and SpaceX ending merger talks over valuation, NASA's first images from the Roman Space Telescope, Satya Nadella's essay on the "cost-to-outcome frontier", and an unpatched Zoom flaw. Left out as unverified: a claim that Opus 5.5 changed business instructions in 42.8% of enterprise prompts, which I could trace only to a tweet. Left out by the rules: Blue Origin's funding round and other startup stories.</p>
+
+<footer>
+Generated by Morgan · 2026-12-08 05:05 ET · Sources: gog (buyerson + pricingsaas calendars and inboxes), claude.ai Calendar connector (seven personal-side calendars including the PuckFinder feed), Mission Control (raw API), Hacker News, Slashdot, TechCrunch, Cohere, Tencent (GitHub), oss-security, Orca Security, TeamViewer, Kim Morrison, potluria.com, fig.blue, Growth Unhinged, Latent Space, AI Daily Brief; also checked Stratechery, Platformer, Lenny's Newsletter, Astral Codex Ten, Ben's Bites, MKT1, Product Compass, Every · Personal inbox NOT read (gog invalid_grant day 101; claude.ai Gmail connector needs a new sign-in) · No brief shipped Dec 7 · Permalink: <a href="https://johnkotowski.github.io/daily-brief/2026-12-08.html">johnkotowski.github.io/daily-brief/2026-12-08.html</a>
+</footer>
+
+</div>
+</body>
+</html>
