@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-10</title>
+<style>
+  :root { --cream:#f4f9fd; --ink:#152230; --rust:#1fa1ff; --rust-dark:#0772c0; --olive:#0fb5c0; --sand:#dde9f3; --slate:#4a5b6e; --rule:#c2d4e3; --ocean:#0b5786; --gold:#d18b1f; --green:#1b7a3e; --amber:#c68514; --red:#b8453a; }
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--cream); color:var(--ink); margin:0; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .container { max-width: 720px; margin: 0 auto; padding: 18px 16px 60px; }
+  header.brief-head { padding: 10px 0 18px; border-bottom: 2px solid var(--rust); margin-bottom: 16px; }
+  header.brief-head h1 { font-size: 24px; margin: 0 0 2px; color: var(--rust-dark); letter-spacing: -0.01em; }
+  header.brief-head .sub { font-size: 13px; color: var(--slate); margin: 0; }
+  nav.section-nav { background: var(--sand); border-radius: 6px; padding: 10px 12px; margin: 0 0 18px; font-size: 12px; position: sticky; top: 4px; z-index: 10; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  nav.section-nav a { color: var(--rust-dark); text-decoration: none; margin-right: 14px; font-weight: 600; display: inline-block; }
+  h2.bucket-head { font-size: 16px; color: var(--rust-dark); margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* AGENDA */
+  .agenda { display: flex; flex-direction: column; gap: 6px; }
+  .agenda-item { display: flex; gap: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .agenda-item .time { flex: none; width: 92px; font-weight: 700; color: var(--rust-dark); font-size: 13px; }
+  .agenda-item .body { flex: 1; min-width: 0; }
+  .agenda-item .title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .agenda-item .meta { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .agenda-item .cal-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--sand); color: var(--slate); margin-left: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.05em; }
+  .agenda-conflict { border-left: 3px solid var(--red); background: #fdf2f2; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-conflict strong { color: var(--red); }
+  .agenda-note { border-left: 3px solid var(--amber); background: #fdf8ec; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* TASKS */
+  h3.task-group { font-size: 13px; color: var(--slate); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .task { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .task .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .task .title { font-weight: 700; font-size: 14px; }
+  .task .due { font-size: 11px; color: var(--slate); flex: none; }
+  .task .due.overdue { color: var(--red); font-weight: 700; }
+  .task .chip { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; color: #fff; }
+  .task.in-progress .chip { background: var(--amber); }
+  .task.human-in-loop .chip { background: var(--gold); color: var(--ink); }
+  .task.review .chip { background: var(--olive); }
+  .task.ready .chip { background: var(--slate); }
+  .task .prio { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; border: 1px solid var(--red); color: var(--red); }
+  .task .next { font-size: 13px; margin-top: 6px; }
+  .task a.task-link { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .task a.task-link:hover { text-decoration: underline; }
+  .task-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* CONVERSATIONS */
+  .conv { display: flex; gap: 10px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position: relative; }
+  .conv .flag { flex: none; width: 4px; align-self: stretch; border-radius: 2px; }
+  .conv.followup .flag { background: var(--amber); }
+  .conv.action .flag { background: var(--red); }
+  .conv.fyi .flag { background: var(--olive); }
+  .conv .main { flex: 1; min-width: 0; }
+  .conv .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .conv .who { font-weight: 700; font-size: 14px; }
+  .conv .when { font-size: 11px; color: var(--slate); flex: none; }
+  .conv .subj { font-size: 13px; color: var(--slate); margin-top: 2px; }
+  .conv .note { font-size: 13px; margin-top: 6px; }
+  .conv .badge { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; color: #fff; vertical-align: middle; }
+  .conv.followup .badge { background: var(--amber); }
+  .conv.action .badge { background: var(--red); }
+  .conv.fyi .badge { background: var(--olive); }
+  .conv a.open-thread { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .conv a.open-thread:hover { text-decoration: underline; }
+
+  /* NEWS */
+  details.item { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0; margin: 8px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  details.item summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 15px; line-height: 1.35; list-style: none; position: relative; padding-right: 30px; }
+  details.item summary::-webkit-details-marker { display: none; }
+  details.item summary::after { content: '+'; position: absolute; right: 14px; top: 12px; color: var(--rust); font-weight: 400; font-size: 18px; transition: transform 0.2s; }
+  details.item[open] summary::after { content: '−'; }
+  details.item summary .source-tag { display: inline-block; background: var(--sand); color: var(--slate); font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  details.item summary .teaser { display: block; font-weight: 400; font-size: 13px; color: var(--slate); margin-top: 4px; line-height: 1.4; }
+  details.item .body-news { padding: 0 14px 14px; }
+  details.item .body-news p { margin: 6px 0 10px; font-size: 14px; }
+  details.item .body-news a.source-link { display: inline-block; background: var(--rust); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  details.item .body-news a.source-link:hover { background: var(--rust-dark); }
+
+  footer { font-size: 11px; color: var(--slate); margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--rule); text-align: center; }
+  footer a { color: var(--rust-dark); }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="brief-head">
+<h1>Daily Brief</h1>
+<p class="sub">Thursday, December 10, 2026 · Firecrawl's v1 API turns off at 10:00 AM ET today, right as Marketing Strategy Weekly ends · Zuleta needs Buyerson's Venn statements for the corporate tax return due this month · two kids on the ice at 7:00 PM in different rinks, and Joshua has 25 minutes between Darwin and Minto · the share certificates are still unsigned in DocuSign · Angela asks whether CRA has sent you anything on the HST refunds · personal calendar was read today; personal inbox still could not be read</p>
+</header>
+
+<nav class="section-nav">
+<a href="#agenda">Today's Agenda</a>
+<a href="#tasks">Tasks</a>
+<a href="#conversations">Conversations</a>
+<a href="#ai-products">AI Products</a>
+<a href="#ai-meta">AI Industry</a>
+<a href="#innovation">Innovation</a>
+<a href="#newsletters">Newsletters</a>
+</nav>
+
+<!-- ============== SECTION 1 · TODAY'S AGENDA ============== -->
+<h2 class="bucket-head" id="agenda">Today's Agenda · Thu Dec 10</h2>
+
+<div class="agenda-conflict">
+<strong>⚠️ Two rinks at 7:00 PM, and Joshua is double-booked in practice.</strong> Mark's game starts at 7:00 at Walter Baker (A) while Joshua's CanPowerSkate runs 7:00 to 7:50 at Howard Darwin, so that needs two drivers. Joshua's own game is at 8:15 at Minto South, which leaves 25 minutes to get off the ice at Darwin, drive to Barrhaven and be ready to play. Suggestion: one parent stays with Mark at Walter Baker; Joshua either skips CanPowerSkate tonight or leaves by about 7:30 so he reaches Minto before warm-up. The CanPowerSkate program has one more session after tonight (it ends Dec 17).
+</div>
+
+<div class="agenda">
+
+<div class="agenda-item">
+<div class="time">8:30 AM<br><span style="font-weight:400;">to 10:00</span></div>
+<div class="body">
+<div class="title">Marketing Strategy Weekly <span class="cal-tag">work · pricingsaas</span></div>
+<div class="meta">Rob wrote on Tuesday that he, you and Oliver will use this session to set the focus going into the new year. Firecrawl's v1 API turns off at 10:00 AM, the minute this ends; see the Firecrawl card below.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">7:00 PM<br><span style="font-weight:400;">to 7:50</span></div>
+<div class="body">
+<div class="title">Joshua · CanPowerSkate <span class="cal-tag">family</span></div>
+<div class="meta">Howard Darwin Centennial-Merivale Arena. Nepean Skating Club. Overlaps Mark's game and runs close to Joshua's own game; see the note above.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">7:00 PM<br><span style="font-weight:400;">to 8:30</span></div>
+<div class="body">
+<div class="title">Mark · Nepean Raiders U14B White vs Casselman-Embrun Ice Dogs <span class="cal-tag">kids · puckfinder feed</span></div>
+<div class="meta">Walter Baker Sports Centre (A). Home game.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">8:15 PM<br><span style="font-weight:400;">to 9:15</span></div>
+<div class="body">
+<div class="title">Joshua · Nepean Raiders U18B-A vs Team G <span class="cal-tag">kids · puckfinder feed</span></div>
+<div class="meta">Minto Recreation Complex (South). Home game. Starts 25 minutes after CanPowerSkate ends at Darwin.</div>
+</div>
+</div>
+
+</div>
+
+<div class="agenda-note">
+<strong>Not on the calendar:</strong> your Tuesday email to Rick says you will talk through the co-founder proposal with Connor and Jared on Thursday. I see no entry for that on any calendar, so I do not know the time.<br>
+<strong>Fri Dec 11:</strong> Weekly Product Demo 8:00 to 8:30 AM. Joshua's U18B-A team is at the Smiths Falls "Battle of the Biscuit" tournament, day 1 of 2: 11:00 AM against Arnprior at the Community Centre and 2:15 PM against Ottawa North at the Youth Arena. That is a school day out and a driver to Smiths Falls, the morning after a 9:15 PM finish tonight. Lily has Wildcats practice 8:15 to 9:15 PM at the Nepean Sportsplex. I re-read the work calendars and the kids' feed for Friday, not the Family calendar.<br>
+<strong>Deadlines:</strong> Zuleta's November source deductions ($3,571.06) are due to CRA on Tue Dec 15. Tina says the next Willingness to Pay payments arrive by Fri Dec 18 at the latest. Rob has invited you to a "PricingSaaS Homepage Chat" on Tue Dec 15, 11:00 AM to noon.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 6px 0 0;">1 work event today. Read live at 5:00 AM ET: the buyerson and pricingsaas accounts through gog, and all seven personal-side calendars through the claude.ai Calendar connector (primary, Family, PuckFinder, SSHD AAA 2013, Wildcats U11B, Snipers U11 AAA, Holidays in Canada). Personal primary and the three old team feeds are empty today. gog for the personal account still returns invalid_grant (day 103); <code>gog auth login</code> would restore it.</p>
+
+<!-- ============== SECTION 2 · MISSION CONTROL TASKS ============== -->
+<h2 class="bucket-head" id="tasks">Mission Control · Open Tasks</h2>
+<p class="task-empty">🟢 No open tasks on the board. In progress, blocked, review and ready all came back empty (raw API, HTTP 200 on all four, Thursday 05:01 ET). Things I can take if you say "track it": finding what still calls Firecrawl's v1 API, pulling together the Venn statement request for Zuleta, and a note to James Smith about Chris's resignation and the Form 6.</p>
+
+<!-- ============== SECTION 3 · CONVERSATIONS ============== -->
+<h2 class="bucket-head" id="conversations">Active Conversations · Last 7 Days</h2>
+
+<div class="agenda-conflict">
+<strong>⚠️ Personal inbox not read today.</strong> gog for the personal account returns invalid_grant and the claude.ai Gmail connector asked for a new sign-in, so everything below comes from the two work inboxes. The last time I read the personal inbox was Sunday. Two items were open then and I cannot see whether they moved: Doris Fortin's trainer question and the SDR Academy invoice for Lily's Team Ontario spot.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 0 0 12px;">
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--red); color:#fff;">Action</span> needs something concrete from you &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--amber); color:#fff;">Follow-up</span> ball is in play, watch it &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--olive); color:#fff;">FYI</span> informational only</p>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Micah Stairs (Firecrawl), v1 API turns off today</div>
+<div class="when">Wed Dec 9, 10:00 AM ET · buyerson + pricingsaas · today 10:00 AM</div>
+</div>
+<div class="subj">"Firecrawl v1 shuts down in 24 hours"</div>
+<div class="note">The final warning went to both addresses yesterday morning: "Your team is still sending requests to api.firecrawl.dev/v1". From 15:00 UTC today (10:00 AM ET) those requests return HTTP 410. The fix is to point requests at /v2; the migration guide is at docs.firecrawl.dev/migrate-to-v2. I have not looked for the callers, so I do not know which jobs will break. Anything still on v1 fails from mid-morning until it is changed. Say "track Firecrawl" and I search the repos for v1 calls today.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a25b52032a62919" target="_blank">Buyerson thread →</a> &nbsp; <a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a25b53317a87c25" target="_blank">PricingSaaS thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Milene Valero (Zuleta), Buyerson's Venn statements</div>
+<div class="when">Wed Dec 9, 3:59 PM ET · buyerson + pricingsaas · new</div>
+</div>
+<div class="subj">"Buyerson Inc. Bank Statements-Venn"</div>
+<div class="note">From the organisational chart you sent, Zuleta sees that Buyerson Inc. has two bank accounts, RBC and Venn. Their Venn access covers the PricingSaaS account only, so Milene asks you to send the Venn statements for Buyerson "as soon as possible". She says these are the last thing they need to complete the HST report and the bookkeeping for the corporate tax return, "which is due this month". She did not say which months; the full fiscal year is the safe set. An alternative that saves doing this again is to invite Zuleta to the Buyerson Venn account as a viewer. The same email went to both of your addresses and both copies are unread.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a25c9a54cbd3068" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Rick Ralston, co-founder proposal and invoice</div>
+<div class="when">Tue Dec 8, 8:42 PM ET · buyerson · discussion is today</div>
+</div>
+<div class="subj">"Tomorrow's meeting + co-founder proposal"</div>
+<div class="note">You told Rick the conversation with Connor and Jared is Thursday, which is today, and you have not replied to his comments. His four points, in short: keep the Canada, US and global picture in view while Connor builds a local brand; explain to Connor why Jared can be paid hourly for sessions and he cannot, and say whether the new company is PuckFinder or another brand; set the timeline for the additional 5% buy-in before the incorporation date; and consider a fixed buy-back price (1x their investment within a year, 2x after, at your option) in place of fair market value. Separately, the AimNorth invoice he forwarded is number 20261130 for $1,000.00, with a due date of Nov 30. The cover note is addressed to you by name; I did not open the PDF, so I have not confirmed it is made out to Buyerson Inc.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a258376be134b4b" target="_blank">Open thread →</a> &nbsp; <a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a256594fe8ca958" target="_blank">Invoice email →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> James Smith (Upside Law), share certificates to sign</div>
+<div class="when">Tue Dec 8, 5:57 PM ET · pricingsaas · 2 days unsigned</div>
+</div>
+<div class="subj">"PricingSaaS - Share Certificates" (DocuSign)</div>
+<div class="note">The DocuSign email is still unread and no completion notice has arrived, so I read the envelope as unsigned. Before signing, check the three things you asked for: VC-5 at 9,807,692 shares, a signing line on both VC-4 and VC-5, and the reference to the terminated shareholders' agreement removed from the backs. Chris replied "Perfect" yesterday to your plan for a two-person board of Ulrik and you. That plan depends on James preparing Chris's resignation and the updated Form 6, and I still see no request to James for those. Say "draft James" and I write it for your approval.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a257e02163aa81a" target="_blank">Open DocuSign email →</a> &nbsp; <a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a1a25e12f5cfa1e" target="_blank">Minute book thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Angela Paulo (Zuleta), HST review and refunds</div>
+<div class="when">Wed Dec 9, 6:46 PM ET · pricingsaas · she asked you a question</div>
+</div>
+<div class="subj">"GST Audit - PricingSaaS"</div>
+<div class="note">Angela answered your Monday check-in. There is no update on the CRA review of the Q2 return: she has called the CRA agent several times without a call back and will try again today. On the refunds ($11,498.12 for Q2 and $11,233.81 for Q3) she has no date and asks whether you have received anything from CRA yet. A look at the PricingSaaS bank account and CRA My Business Account answers that. The refunds are not something to count on in the cash forecast until CRA responds.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a0824270823a3aa" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Lizeth Garcia (Zuleta), November source deductions</div>
+<div class="when">Wed Dec 2, 3:15 PM ET · buyerson · due Tue Dec 15</div>
+</div>
+<div class="subj">"Source Deduction November 2026"</div>
+<div class="note">Payroll remittance for November: $3,571.06 to CRA on gross payroll of $15,000 for two employees. Lizeth's email gives no due date; the regular remitter deadline is Tuesday Dec 15, five days from today. The thread has no reply and I see no payment confirmation in the buyerson inbox.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a23865e1eb89754" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Ahmed Jemaa (Medrecords AI), correction to a company page</div>
+<div class="when">Wed Dec 9, 6:04 AM ET · pricingsaas · new</div>
+</div>
+<div class="subj">"Correction: Medrecords AI company facts"</div>
+<div class="note">The co-founder of Medrecords AI wrote to contact@pricingsaas.com. The company page calls them a "Falls Church, VA-based AI company founded 2026". He says the company is run by AI Health Studio LLC of Sheridan, Wyoming, and was founded in 2024, and that the pricing history on the page is accurate. It is a small data fix and a reply; a company that reads its own page closely is also a possible Pulse lead. The message is unread.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a25a79f05d85ab7" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Tina Sørensen and Nicole Høyer (Willingness to Pay), funding and bank access</div>
+<div class="when">Wed Dec 9, 10:53 AM ET · pricingsaas · waiting on Ulrik's approval</div>
+</div>
+<div class="subj">"PricingSaaS cash flow: payroll shortfall" and "PricingSaaS bank account"</div>
+<div class="note">Tina answered your four points inline. The extra US$10,000 is booked as working capital, which is what Zuleta needs to hear. On the monthly payment she gave no amount or day of the month, only "we will make the next payments by 18 December at the latest". Her Venn access is sorted. She did not say whether Ulrik has authorised the US$20,000, so that is still the thing to watch before payroll runs. Two small steps remain with you: tell Zuleta to book the $10,000 as capital, and send Nicole a one-line reply to her Dec 3 list, since Tina, Romain and Nicole herself now appear to have access. I cannot see Venn's user list to confirm Ulrik's.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a251657c39f8eef" target="_blank">Cash flow thread →</a> &nbsp; <a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a23be3192c902d4" target="_blank">Nicole's list →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Anand Rajaram (TextExpander), connector details sent</div>
+<div class="when">Thu Dec 3, 4:23 PM ET · pricingsaas · 7 days silent</div>
+</div>
+<div class="subj">"Anand &lt;&gt; John (Agent Discussion)"</div>
+<div class="note">You sent Anand what Pulse reads from Mixpanel and Paddle, plus a sample report for his IT team. A week has passed without a reply. A short check-in is due; say "draft Anand" and I write one for your approval.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a1cb75df2d6a7f4" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Also in the inbox: Rob's invitation to a "PricingSaaS Homepage Chat" on Tue Dec 15, 11:00 AM to noon. Semrush reports that rankings for pricingsaas.com declined; I did not open the report. Still unanswered: Yuliya Litvinovich's two notes asking about sponsored placements for Unlimit (Nov 29 and Dec 3). Left out as cold pitches or misdirected mail: a request from a company called GovCrest for a quote on an Accuris Standards subscription for the USDA Forest Service, which is not something PricingSaaS sells, and link-exchange, guest-post, partnership and growth-plan emails from eight senders.</p>
+
+<!-- ============== SECTION 4 · NEWS ============== -->
+<div class="agenda-note">
+<strong>One day of news.</strong> Two items bear on PricingSaaS directly: Ramp's data shows businesses used 89% more tokens since July while spending the same amount, and HashiCorp's break-in has now reached HCP Terraform, which is suspended. Washington is busy too, with a data-centre moratorium bill from a Republican senator and a House bill that would make model developers strictly liable for harm.
+</div>
+
+<h2 class="bucket-head" id="ai-products">AI Products</h2>
+
+<details class="item">
+<summary>Google launches Gemini "minis", small agents with their own email address and Drive; Meta's Muse arrives in Messenger <span class="source-tag">TechCrunch · Latent Space · Dec 9</span><span class="teaser">Every large lab now sells a personal agent with a friendly face.</span></summary>
+<div class="body-news">
+<p>Minis are subagents inside Google Workspace. A personal mini runs under your credentials, sees only the systems you grant it, and takes standing tasks or one part of a larger project. A team mini acts as a shared coworker that hands work across systems. Each has its own email address and Drive account, so you work with it the way you would with a colleague. Google also added a choice of model per task, with an automatic mode that picks for you.</p>
+<p>Meta put Muse into Messenger and Facebook chats, after Instagram and WhatsApp. Meta says more than 10 million people use it and that shopping is the most common activity. Mark Zuckerberg told investors it is still expensive to run and that Meta aims to cut the cost by more than 10 times within a year. Latent Space cites Sensor Tower estimates that 32% of people who install the Muse app are still using it on day 14, against 26.9% for ChatGPT, and notes those estimates cover mobile only.</p>
+<p>Why it matters: agents that shop and buy on a person's behalf are becoming a normal channel. Pricing pages will increasingly be read by software first.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/google-launches-gemini-minis-cute-assistants-like-dots-and-muse-meant-to-help-you-with-work/" target="_blank">TechCrunch on minis →</a>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/as-google-launches-its-ai-agent-minis-metas-muse-comes-to-messenger/" target="_blank">TechCrunch on Muse →</a>
+<a class="source-link" href="https://latent.space/p/ainews-the-race-for-the-personal-superintelligence-muse-30m-mau-32-d14-retention-beating-chatgpt-mus/" target="_blank">Latent Space →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Claude gets an Explore page where colleagues find and adapt each other's artifacts <span class="source-tag">TechCrunch · Dec 9</span><span class="teaser">A company's own shelf of small apps, not a public marketplace.</span></summary>
+<div class="body-news">
+<p>Artifacts are the documents, dashboards and small apps people make by describing them to Claude. The new page lets people in a company browse what colleagues have published and make their own version, for example a task tracker someone already built. Administrators can feature items, and the page shows only work a person can already access. It is on by default for Team plans and has to be switched on for Enterprise. A separate public page shows examples from Anthropic and other creators. It is in beta on web and desktop, and not yet available in the EU or the UK.</p>
+<p>TechCrunch contrasts it with OpenAI's custom GPTs, which reached 3 million before a marketplace opened, did not take off, and mostly stop working this Friday.</p>
+<p>Why it matters: relevant if PricingSaaS or Willingness to Pay moves to a Team plan, since reports and trackers built once could be reused by the others.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/claudes-new-explore-page-will-let-you-find-artifacts-created-by-your-colleagues/" target="_blank">TechCrunch →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="ai-meta">AI Industry &amp; Meta</h2>
+
+<details class="item">
+<summary>Ramp: businesses used 89% more AI tokens since July and spent the same amount <span class="source-tag">TechCrunch · Dec 9</span><span class="teaser">The average price paid per token fell 47%.</span></summary>
+<div class="body-news">
+<p>The AI build-out rests on the idea that cheaper AI creates so much new demand that total spending keeps rising. Research from Citadel Securities and the spending platform Ramp suggests that is weakening. Since late July, token spending by Ramp's business customers has stayed flat while consumption rose 89%, because the average price per token fell 47%. A typical firm's AI spending grows 23.6% a month in its first year and 6.8% a month by month 18. Within a year of adopting AI nearly 70% of businesses use more than one provider, and about 8% switch each month. In November, spend with OpenAI fell 6.2% and spend with Anthropic rose 5.5%. Ramp's economist argues open models cap what the large labs can charge even though they take about 1% of spend.</p>
+<p>Why it matters: this is a second data set, after OpenRouter's on Tuesday, showing usage and revenue separating. It is direct material for PricingSaaS on usage-based pricing, and a caution for anyone pricing a product per token.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/ais-jevons-paradox-may-be-losing-steam/" target="_blank">TechCrunch →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Nvidia's delayed quarterly filing lists 11 risk warnings, up from three <span class="source-tag">TechCrunch · Dec 9</span><span class="teaser">It repeats that its financial controls "should no longer be relied upon".</span></summary>
+<div class="body-news">
+<p>TechCrunch's reading of the 10-Q is that several warnings moved from possible problems to existing ones. Nvidia says its internal financial controls cannot be relied upon and that it may have to restate past results. It calls fines over export-control compliance "reasonably possible" and possibly material, with sales to Taiwan under review. Its smaller cloud partners have had trouble raising money and finishing data centres, and Nvidia has agreed to buy capacity they cannot sell; in November it disclosed $118 billion in guarantees. It took a $0.4 billion charge on unsold H200 chips for China. It is also reviewing whether employees met the reporting duties attached to their US security clearances. Separately, the company cut Jensen Huang's salary to $1.</p>
+<p>Why it matters: Nvidia's guarantees tie it to the weakest borrowers in the AI build-out. If those partners fail to fill their capacity, the cost comes back to Nvidia, and the effect would reach the price and supply of computing power.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/nvidia-just-issued-a-slew-of-new-warnings-about-problems-with-its-business/" target="_blank">TechCrunch →</a>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/nvidia-has-reduced-jensen-huangs-salary-to-1/" target="_blank">On Huang's salary →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>"The internet needs new locks. Don't let NSA pick them": the encryption story turns to who controls the research <span class="source-tag">Soghoian · HN 1078 · AI Daily Brief · Dec 9</span><span class="teaser">Chrome stops trusting certificates on the common 256-bit curve on March 15, 2027.</span></summary>
+<div class="body-news">
+<p>An essay on Christopher Soghoian's site was the highest-scoring story on Hacker News yesterday. Its account: on December 2 the NSA advised an immediate move to post-quantum cryptography, and its approved list now includes only elliptic curves of 384 bits or more, which cryptographers read as a sign that 256-bit curves are broken or much weaker than believed. Mozilla has named the most common 256-bit curve as weaker, and Google says Chrome will stop trusting certificates that use it on March 15, 2027. The New York Times reports Anthropic's researchers estimate the attack would cost hundreds of millions to billions of dollars to carry out.</p>
+<p>The argument is that the NSA has a history of staying quiet about weaknesses, that its picks are often not the safest available, and that at its request Google, OpenAI and Anthropic have paused AI-driven cryptography work, which will push the research onto open models abroad. The essay advises companies to follow independent cryptographers when choosing replacements. The AI Daily Brief covered the same shift under the title "The Quiet Nationalization of AI"; I read its episode notes only.</p>
+<p>Why it matters: the practical date for your products is March 15. Any site whose certificate uses the common 256-bit curve needs a new one before then.</p>
+<a class="source-link" href="https://soghoian.net/blog/internet-needs-new-locks/" target="_blank">Essay →</a>
+<a class="source-link" href="https://podcasters.spotify.com/pod/show/nlw/episodes/The-Quiet-Nationalization-of-AI-e3ttt7a" target="_blank">AI Daily Brief →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Congress moves on AI: Hawley proposes a one-year data-centre moratorium, and a House bill would make developers strictly liable <span class="source-tag">TechCrunch · HN 333 · Dec 9–10</span><span class="teaser">Only 1 of 47 ballot measures in November went the data-centre builders' way.</span></summary>
+<div class="body-news">
+<p>Senator Josh Hawley introduced the Moratorium on AI Data Centers Act, the first such bill from a Republican. It would stop data-centre construction and upgrades for a year unless a project meets five conditions, including covering all its utility costs, disclosing financial incentives, allowing community input and not asking for non-disclosure agreements. TechCrunch cites a University of Massachusetts Amherst poll in which 1 in 9 Americans support local construction. Dario Amodei wrote that he expects serious efforts in Congress from next month and that Anthropic is "broadly happy to see them".</p>
+<p>In the House, Representative Sara Jacobs's office published the text of a bill for federal oversight of frontier AI. I did not read the bill itself. The provision drawing most discussion on Hacker News, as quoted there, makes a frontier model's developer liable "regardless of the degree of care exercised" for foreseeable harm to third parties that the user did not intend, with defamation excluded.</p>
+<p>Why it matters: after Microsoft's call for laws on Tuesday, limits on building and liability for outcomes are both now in bill form. Either would raise the cost of frontier models, and those costs reach API prices.</p>
+<a class="source-link" href="https://techcrunch.com/2026/12/09/senator-hawley-introduces-a-data-center-moratorium-bill-the-first-from-a-republican/" target="_blank">TechCrunch →</a>
+<a class="source-link" href="https://sarajacobs.house.gov/imo/media/doc/safe_ai_act.pdf" target="_blank">House bill text (PDF) →</a>
+<a class="source-link" href="https://news.ycombinator.com/item?id=50833479" target="_blank">HN discussion →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>UK AI Security Institute: an open-weight model now matches June's closed frontier on simulated network attacks <span class="source-tag">AISI · HN 421 · Dec 9</span><span class="teaser">Kimi K3.1 Pro refused none of the tasks; a successful run cost about $42.</span></summary>
+<div class="body-news">
+<p>The institute tests how far downloadable models trail closed ones on offensive security tasks. Moonshot AI's Kimi K3.1 Pro, whose weights were published in November, performed comparably to Anthropic's Claude Mythos 5 from June on three new test networks. On the first, a small simulated company network with antivirus running, Kimi completed the full attack in 3 of 10 attempts and Mythos 5 in 2 of 10. On the second, which starts from outside the network, Kimi succeeded once in 10. Neither completed the hardest network, which has no known weakness; the institute says OpenAI's GPT-6 Astra models did, in every completed run. Kimi needed no jailbreak. The institute notes the test networks have no defenders and no penalty for setting off alerts, and that 10 to 12 attempts cannot rule out modest differences.</p>
+<p>Why it matters: a capability that closed labs put behind safeguards in June can now be downloaded and run without them. For a small company the defence is the ordinary one: patching, limited account privileges and few exposed services.</p>
+<a class="source-link" href="https://www.aisi.gov.uk/blog/kimi-k3-1-pro-performs-comparably-to-claude-mythos-5-on-our-new-cyber-ranges" target="_blank">AISI →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="innovation">Innovation &amp; Infra</h2>
+
+<details class="item">
+<summary>HashiCorp finds unauthorised access inside HCP Terraform and suspends the service <span class="source-tag">HashiCorp · HN 466 · Dec 9</span><span class="teaser">Self-hosted Vault and Terraform are not affected; releases verified as authentic.</span></summary>
+<div class="body-news">
+<p>Yesterday's brief covered the break-in to HashiCorp's build systems. Wednesday's update widens it: the company found unauthorised access within HCP Terraform, its hosted service formerly called Terraform Cloud, and has suspended that service while it investigates. Self-managed and on-premises products (Vault, Terraform, Packer, Boundary, Consul and Nomad) are stated to be unaffected. HashiCorp says releases on releases.hashicorp.com have been verified as authentic, and that its own Terraform providers, including those for AWS, Azure and GCP, and its Vault plugins passed integrity checks. Providers maintained by third parties are outside its review. It will notify customers if it finds any effect on their data.</p>
+<p>Why it matters: HCP Terraform holds cloud credentials and the record of customers' infrastructure. If any project you run uses it, deployments are paused and the cloud keys stored there should be rotated. I do not know of one that does.</p>
+<a class="source-link" href="https://discuss.hashicorp.com/t/hcsec-2026-64-security-update-regarding-hashicorp-ci-systems-updated-december-9-2026/78844" target="_blank">HashiCorp bulletin →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Samsung buys US cooling-systems maker Modexus for about $14.5 billion, its largest acquisition <span class="source-tag">Slashdot · CNBC · Dec 9</span><span class="teaser">Nearly twice the $8 billion it paid for Harman in 2017.</span></summary>
+<div class="body-news">
+<p>Samsung Electronics will acquire all of Modexus Solutions, which will run as a standalone subsidiary. Both boards approved the deal unanimously. Chief executive TM Roh said that strengthening Samsung's position in AI data-centre cooling is "essential" to its growth. The deal follows last year's purchase of Germany's FläktGroup. An analyst quoted by CNBC said the price could raise questions among investors. I read Slashdot's summary of the CNBC report.</p>
+<p>Why it matters: the money in AI infrastructure is spreading from chips to the equipment around them. Cooling is now worth a record acquisition to one of the largest memory-chip makers.</p>
+<a class="source-link" href="https://slashdot.org/story/26/12/09/1846221/samsung-makes-its-largest-ever-acquisition-with-145-billion-purchase-of-modexus" target="_blank">Slashdot →</a>
+</div>
+</details>
+
+<h2 class="bucket-head" id="newsletters">Newsletter Picks</h2>
+
+<details class="item">
+<summary>Growth Unhinged: how creators bring in 1 in 3 of Gamma's signups <span class="source-tag">Kyle Poyar with Kristin Fracchia · Dec 9</span><span class="teaser">35% of the marketing budget, measured mostly by one onboarding question.</span></summary>
+<div class="body-news">
+<p>Kristin Fracchia, Gamma's president, describes the programme that has been its largest acquisition channel on the way to $100 million in annual recurring revenue. Gamma works with 500 or more creators a month. It avoids tracked links, which reduce reach, and relies on a required "How did you hear about us?" question with randomised answers, stored so it follows each user through to revenue. Creators produced 32% of signups last quarter and about 25% of new paying subscribers; a creator signup converts at roughly 60% of the rate of one from search or an AI assistant. Results are uneven: in one month the best post had about 900 times the views of the worst. She says the channel suits Gamma because the product shows well in a 30-second video, is free to try, and is useful to many kinds of people.</p>
+<p>Why it matters: the measurement method is the reusable part. A required, well-built "how did you hear about us" question would also tell PuckFinder and PricingSaaS which channels work, at no cost.</p>
+<a class="source-link" href="https://www.growthunhinged.com/p/gamma-creator-playbook" target="_blank">Growth Unhinged →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>MKT1: how to build a brand when agents use your product and people never see it <span class="source-tag">Emily Kramer · Dec 9</span><span class="teaser">Lessons from Intel Inside, Tyvek, EpiPen, Tupperware, Nathan's and Cuties.</span></summary>
+<div class="body-news">
+<p>Emily Kramer's starting point is that people will ask an agent to build a list in Clay without opening Clay, and may soon let the agent choose and buy the tool as well. Her questions: how do you build a brand when users do not log in, and how do you get a message across when people do not visit your website? Her answer in this first of two parts is that marketing unseen products is an old job, and she studies six companies that became well known although buyers never saw the product itself. Her conclusion is that when the product is invisible, the brand is what matters. I read the introduction, not the six case studies. Part two will cover AI-native B2B companies.</p>
+<p>Why it matters: this describes Pulse's position if customers reach its data through an agent or a connector and never open the app. The PricingSaaS name on the output is then the brand.</p>
+<a class="source-link" href="https://newsletter.mkt1.co/p/invisible-products-part-1" target="_blank">MKT1 →</a>
+</div>
+</details>
+
+<details class="item">
+<summary>Lenny's "How I AI": how Metaview went from under 20% to 88% weekly AI adoption <span class="source-tag">Claire Vo with Nick Mayhew · Dec 9</span><span class="teaser">Operations and finance built the company's analytics database themselves with Claude Code.</span></summary>
+<div class="body-news">
+<p>Metaview builds AI agents for recruiters. Its internal tracking used to live in one spreadsheet that one person understood. The operations team and the head of finance used Claude Code to move that data into an analytics database with an MCP connector in front of it, so anyone can ask a question in plain English and get an answer from live company data. Chief technology officer Nick Mayhew also shows Rook, an internal Slack coding agent with over 3,500 sessions and 1,600 merged pull requests. Two points from the episode outline: tracking AI use by tool tells you more than counting licences, and 2027 will be about reducing what agents cost. I read the show notes, not the 39-minute episode.</p>
+<p>Why it matters: a plain-English question layer over company data is close to what you are building for PricingSaaS and Willingness to Pay with Venn, payroll and the forecast.</p>
+<a class="source-link" href="https://www.lennysnewsletter.com/p/how-metaview-hit-90-ai-adoption-company" target="_blank">Lenny's Newsletter →</a>
+</div>
+</details>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Checked, nothing new or left out: Platformer nothing since Dec 1, Ben's Bites and Product Compass nothing since Dec 8 (both covered yesterday). Stratechery's Wednesday post, arguing that iOS needs rethinking for AI and that Apple's software position is worse than it knows, is paid apart from one sentence. Every's feed did not load. Also new and not given a card: lawsuit filings said to show Dario Amodei approved downloading 5 million books from LibGen (976 points on Hacker News, linked only to a social media trend page, so I could not check it); Ars Technica reports a Backblaze tracking pixel sent users' file names to LinkedIn; Cisco and Fortinet each confirmed flaws under active attack, in Secure Email Gateway and FortiManager; Cloudflare described a .NET Framework flaw that lets attackers run code without logging in; Solitaire on Windows 11 now shows ads and charges $19.99 a year to remove them; OpenAI published figures on AI's water and electricity use; LibreOffice downloads and donations are rising in Europe; Spotify laid off 400 people; Rivian showed a hands-free driving system and a robotaxi; NASA ended the Mars Odyssey mission after 25 years; Italy agreed with NASA to build the first lunar habitat; Kodak resumed making microfilm; Astral Codex Ten's "Three Experiences I Didn't Learn Anything From". Left out by the rules: the Exa, Valkai, World Mechanics, AgentPhone and Karta funding rounds, and Google's estimate of quantum attacks on Bitcoin keys.</p>
+
+<footer>
+Generated by Morgan · 2026-12-10 05:06 ET · Sources: gog (buyerson + pricingsaas calendars and inboxes), claude.ai Calendar connector (seven personal-side calendars including the PuckFinder feed), Mission Control (raw API), Hacker News, Slashdot, TechCrunch, HashiCorp, UK AI Security Institute, Latent Space, AI Daily Brief, Growth Unhinged, MKT1, Lenny's Newsletter; also checked Stratechery, Platformer, Astral Codex Ten, Ben's Bites, Product Compass, Every · Personal inbox NOT read (gog invalid_grant day 103; claude.ai Gmail connector needs a new sign-in) · Permalink: <a href="https://johnkotowski.github.io/daily-brief/2026-12-10.html">johnkotowski.github.io/daily-brief/2026-12-10.html</a>
+</footer>
+
+</div>
+</body>
+</html>
