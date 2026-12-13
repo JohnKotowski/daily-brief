@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Daily Brief · 2026-12-13</title>
+<style>
+  :root { --cream:#f4f9fd; --ink:#152230; --rust:#1fa1ff; --rust-dark:#0772c0; --olive:#0fb5c0; --sand:#dde9f3; --slate:#4a5b6e; --rule:#c2d4e3; --ocean:#0b5786; --gold:#d18b1f; --green:#1b7a3e; --amber:#c68514; --red:#b8453a; }
+  * { box-sizing: border-box; }
+  body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif; background:var(--cream); color:var(--ink); margin:0; line-height:1.55; -webkit-font-smoothing:antialiased; }
+  .container { max-width: 720px; margin: 0 auto; padding: 18px 16px 60px; }
+  header.brief-head { padding: 10px 0 18px; border-bottom: 2px solid var(--rust); margin-bottom: 16px; }
+  header.brief-head h1 { font-size: 24px; margin: 0 0 2px; color: var(--rust-dark); letter-spacing: -0.01em; }
+  header.brief-head .sub { font-size: 13px; color: var(--slate); margin: 0; }
+  nav.section-nav { background: var(--sand); border-radius: 6px; padding: 10px 12px; margin: 0 0 18px; font-size: 12px; position: sticky; top: 4px; z-index: 10; overflow-x: auto; white-space: nowrap; -webkit-overflow-scrolling: touch; }
+  nav.section-nav a { color: var(--rust-dark); text-decoration: none; margin-right: 14px; font-weight: 600; display: inline-block; }
+  h2.bucket-head { font-size: 16px; color: var(--rust-dark); margin: 26px 0 8px; padding-bottom: 4px; border-bottom: 1px solid var(--rule); text-transform: uppercase; letter-spacing: 0.06em; }
+
+  /* AGENDA */
+  .agenda { display: flex; flex-direction: column; gap: 6px; }
+  .agenda-item { display: flex; gap: 12px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .agenda-item .time { flex: none; width: 92px; font-weight: 700; color: var(--rust-dark); font-size: 13px; }
+  .agenda-item .body { flex: 1; min-width: 0; }
+  .agenda-item .title { font-size: 14px; font-weight: 600; line-height: 1.3; }
+  .agenda-item .meta { font-size: 12px; color: var(--slate); margin-top: 2px; }
+  .agenda-item .cal-tag { display: inline-block; font-size: 10px; padding: 1px 6px; border-radius: 8px; background: var(--sand); color: var(--slate); margin-left: 4px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.05em; }
+  .agenda-conflict { border-left: 3px solid var(--red); background: #fdf2f2; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-conflict strong { color: var(--red); }
+  .agenda-note { border-left: 3px solid var(--amber); background: #fdf8ec; padding: 8px 12px; border-radius: 0 6px 6px 0; margin: 8px 0; font-size: 13px; }
+  .agenda-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* TASKS */
+  h3.task-group { font-size: 13px; color: var(--slate); margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.06em; }
+  .task { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  .task .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .task .title { font-weight: 700; font-size: 14px; }
+  .task .due { font-size: 11px; color: var(--slate); flex: none; }
+  .task .due.overdue { color: var(--red); font-weight: 700; }
+  .task .chip { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; color: #fff; }
+  .task.in-progress .chip { background: var(--amber); }
+  .task.human-in-loop .chip { background: var(--gold); color: var(--ink); }
+  .task.review .chip { background: var(--olive); }
+  .task.ready .chip { background: var(--slate); }
+  .task .prio { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; vertical-align: middle; border: 1px solid var(--red); color: var(--red); }
+  .task .next { font-size: 13px; margin-top: 6px; }
+  .task a.task-link { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .task a.task-link:hover { text-decoration: underline; }
+  .task-empty { font-style: italic; color: var(--slate); font-size: 13px; padding: 8px 0; }
+
+  /* CONVERSATIONS */
+  .conv { display: flex; gap: 10px; background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 10px 12px; margin: 6px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); position: relative; }
+  .conv .flag { flex: none; width: 4px; align-self: stretch; border-radius: 2px; }
+  .conv.followup .flag { background: var(--amber); }
+  .conv.action .flag { background: var(--red); }
+  .conv.fyi .flag { background: var(--olive); }
+  .conv .main { flex: 1; min-width: 0; }
+  .conv .head { display: flex; justify-content: space-between; gap: 8px; align-items: baseline; }
+  .conv .who { font-weight: 700; font-size: 14px; }
+  .conv .when { font-size: 11px; color: var(--slate); flex: none; }
+  .conv .subj { font-size: 13px; color: var(--slate); margin-top: 2px; }
+  .conv .note { font-size: 13px; margin-top: 6px; }
+  .conv .badge { display: inline-block; font-size: 10px; padding: 1px 7px; border-radius: 8px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; margin-right: 4px; color: #fff; vertical-align: middle; }
+  .conv.followup .badge { background: var(--amber); }
+  .conv.action .badge { background: var(--red); }
+  .conv.fyi .badge { background: var(--olive); }
+  .conv a.open-thread { font-size: 11px; color: var(--rust-dark); text-decoration: none; margin-top: 4px; display: inline-block; font-weight: 600; }
+  .conv a.open-thread:hover { text-decoration: underline; }
+
+  /* NEWS */
+  details.item { background: #fff; border: 1px solid var(--rule); border-radius: 8px; padding: 0; margin: 8px 0; box-shadow: 0 1px 2px rgba(0,0,0,0.03); }
+  details.item summary { cursor: pointer; padding: 12px 14px; font-weight: 600; font-size: 15px; line-height: 1.35; list-style: none; position: relative; padding-right: 30px; }
+  details.item summary::-webkit-details-marker { display: none; }
+  details.item summary::after { content: '+'; position: absolute; right: 14px; top: 12px; color: var(--rust); font-weight: 400; font-size: 18px; transition: transform 0.2s; }
+  details.item[open] summary::after { content: '−'; }
+  details.item summary .source-tag { display: inline-block; background: var(--sand); color: var(--slate); font-size: 11px; padding: 1px 7px; border-radius: 10px; margin-left: 6px; vertical-align: middle; text-transform: uppercase; letter-spacing: 0.04em; font-weight: 500; }
+  details.item summary .teaser { display: block; font-weight: 400; font-size: 13px; color: var(--slate); margin-top: 4px; line-height: 1.4; }
+  details.item .body-news { padding: 0 14px 14px; }
+  details.item .body-news p { margin: 6px 0 10px; font-size: 14px; }
+  details.item .body-news a.source-link { display: inline-block; background: var(--rust); color: #fff; text-decoration: none; padding: 6px 12px; border-radius: 6px; font-size: 12px; font-weight: 600; }
+  details.item .body-news a.source-link:hover { background: var(--rust-dark); }
+
+  footer { font-size: 11px; color: var(--slate); margin-top: 30px; padding-top: 12px; border-top: 1px solid var(--rule); text-align: center; }
+  footer a { color: var(--rust-dark); }
+</style>
+</head>
+
+<body>
+<div class="container">
+
+<header class="brief-head">
+<h1>Daily Brief</h1>
+<p class="sub">Sunday, December 13, 2026 · Mark has ice at 10:00 AM and his team Christmas party 12:00 to 2:30 PM; Joshua plays at 2:15 PM at Walter Baker, which overlaps the end of the party · Zuleta still needs your "I agree" on the Buyerson HST return ($21,568.61 owing) and the VW Financial paperwork · source deductions and payroll are due Tuesday · you confirmed Diablo with Ulrik and owe a price on revenue data · personal calendar and personal inbox could not be read again today</p>
+</header>
+
+<nav class="section-nav">
+<a href="#agenda">Today's Agenda</a>
+<a href="#tasks">Tasks</a>
+<a href="#conversations">Conversations</a>
+<a href="#ai-products">AI Products</a>
+<a href="#ai-meta">AI Industry</a>
+<a href="#innovation">Innovation</a>
+<a href="#newsletters">Newsletters</a>
+</nav>
+
+<!-- ============== SECTION 1 · TODAY'S AGENDA ============== -->
+<h2 class="bucket-head" id="agenda">Today's Agenda · Sun Dec 13</h2>
+
+<div class="agenda-conflict">
+<strong>⚠️ This agenda is incomplete: the personal and Family calendars were not read.</strong> gog for the personal account still returns invalid_grant, and the claude.ai Calendar connector again asked to be connected. What follows comes from the kids' team feed (visible through the pricingsaas account), the two work calendars, and a PuckFinder reminder email. Anything that lives only on your personal or Family calendar is missing, including any squash game.
+</div>
+
+<div class="agenda-conflict">
+<strong>⚠️ Mark's party and Joshua's game overlap by 15 minutes, across town.</strong> Mark's team Christmas party runs 12:00 to 2:30 PM at the Algonquin College Wolfden; Joshua's game starts at 2:15 PM at Walter Baker in Barrhaven. One driver cannot do the party pickup and Joshua's pre-game arrival. Suggestion: split the two, or have Mark ride home with a teammate's family so Joshua can be at the rink by about 1:45.
+</div>
+
+<div class="agenda">
+
+<div class="agenda-item">
+<div class="time">10:00 AM<br><span style="font-weight:400;">to 11:00</span></div>
+<div class="body">
+<div class="title">Mark · Nepean Raiders U14B White, ice at Amped <span class="cal-tag">kids · puckfinder feed</span></div>
+<div class="meta">Amped SportsLab. Practice; the feed says arrive 9:30 AM.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">12:00 PM<br><span style="font-weight:400;">to 2:30</span></div>
+<div class="body">
+<div class="title">Mark · Nepean Raiders U14B White, team Christmas party <span class="cal-tag">kids · puckfinder feed</span></div>
+<div class="meta">Algonquin College Wolfden. Bowling. One hour between the end of ice at Amped and the start of the party.</div>
+</div>
+</div>
+
+<div class="agenda-item">
+<div class="time">2:15 PM</div>
+<div class="body">
+<div class="title">Joshua · Nepean Raiders U18B-A vs "Team H" <span class="cal-tag">kids · puckfinder email</span></div>
+<div class="meta">Walter Baker Sports Centre, 100 Malvern Dr. Joshua is marked "in". This comes from the PuckFinder reminder sent Saturday at 2:15 PM; the game is not on the calendar feed I could read, and the reminder gives no end time.</div>
+</div>
+</div>
+
+</div>
+
+<div class="agenda-note">
+<strong>Lily, unconfirmed:</strong> yesterday's brief listed a Wildcats practice for today, 3:15 to 4:15 PM at Nepean Sportsplex #2. The feed I read this morning shows no Wildcats event today; her next one on it is Monday at 5:00 PM. I cannot tell whether the practice was removed or lives on a calendar I could not read, so check the team app before planning around it either way.<br>
+<strong>Mon Dec 14:</strong> the first weekly Marketing L10, 8:30 to 10:00 AM. Willingness to Pay has a "Goodbye to Freja" gathering at 8:00 to 9:00 AM ET (2:00 PM in Copenhagen), which overlaps it. Lily has Wildcats practice 5:00 to 6:00 PM at Nepean Sportsplex #1. Mark plays away against the Castor River Canucks, 7:15 to 8:45 PM at Fred Barrett (West). Project Diablo starts its six-week cycle.<br>
+<strong>Deadlines:</strong> Buyerson's November source deductions ($3,571.06) are due to CRA on Tue Dec 15, and payroll for Dec 1 to 15 pays the same day. Tina says the next Willingness to Pay payments arrive by Fri Dec 18 at the latest. "PricingSaaS Homepage Chat" with Rob is Fri Dec 18, 8:30 to 9:30 AM.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 6px 0 0;">No work events today. Read live at 5:00 AM ET through gog: the buyerson and pricingsaas calendars and the PuckFinder kids' feed. NOT read: personal primary, Family and the three older team feeds. gog for the personal account returns invalid_grant (day 106) and the claude.ai Calendar connector needs to be connected again in claude.ai; <code>gog auth login</code> for the personal account would restore both the calendar and the inbox.</p>
+
+<!-- ============== SECTION 2 · MISSION CONTROL TASKS ============== -->
+<h2 class="bucket-head" id="tasks">Mission Control · Open Tasks</h2>
+<p class="task-empty">🟢 No open tasks on the board. In progress, blocked, review and ready all came back empty (raw API, all four calls returned ok, Sunday 05:01 ET). Things I can take if you say "track it": gathering the four VW Financial documents Zuleta asked for, pricing out revenue and customer-count data sources for Diablo, and the Medrecords AI page correction.</p>
+
+<!-- ============== SECTION 3 · CONVERSATIONS ============== -->
+<h2 class="bucket-head" id="conversations">Active Conversations · Last 7 Days</h2>
+
+<div class="agenda-conflict">
+<strong>⚠️ Personal inbox not read today.</strong> gog for the personal account returns invalid_grant and the claude.ai Gmail connector asked to be connected again, so everything below comes from the two work inboxes. The last time I read the personal inbox was Sunday, Dec 6, a week ago. Two items were open then and I cannot see whether they moved: Doris Fortin's trainer question and the SDR Academy invoice for Lily's Team Ontario spot.
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 0 0 12px;">
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--red); color:#fff;">Action</span> needs something concrete from you &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--amber); color:#fff;">Follow-up</span> ball is in play, watch it &nbsp;·&nbsp;
+<span class="badge" style="display:inline-block; font-size:10px; padding:1px 7px; border-radius:8px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; background:var(--olive); color:#fff;">FYI</span> informational only</p>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Milene Valero (Zuleta), Buyerson HST return needs "I agree"</div>
+<div class="when">Fri Dec 11, 4:21 PM ET · buyerson · still unread</div>
+</div>
+<div class="subj">"HST-Approval Request-Buyerson Inc."</div>
+<div class="note">Unchanged since yesterday. Zuleta's HST figures for Buyerson Inc., Oct 1, 2025 to Sep 30, 2026: HST collected $28,361.12, HST deducted $6,792.51, <strong>amount owing $21,568.61</strong>. Milene will not file until you reply "I agree" to her email, and silence does not count as approval with Zuleta. Her email gives no due date; for an annual filer with a Sep 30 year-end the return and payment are normally due Dec 31, which is worth confirming with her. I have not opened the attached summary PDF. One thing to ask before agreeing: whether the answer to her VW Financial questions (next card) could change these numbers.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a266fba44b4f86b" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Milene Valero (Zuleta), VW Financial vehicle documents</div>
+<div class="when">Fri Dec 11, 4:38 PM ET · buyerson · still unread</div>
+</div>
+<div class="subj">"Buyerson Inc. – VW Financial vehicle information"</div>
+<div class="note">Unchanged since yesterday. To finish the review of Buyerson's books, Zuleta needs to account for the Volkswagen Financial Services payments of $1,010.93 a month ($12,131.16 for the year). She asks for four things: whether the vehicle is registered to Buyerson Inc. or to you personally; the purchase invoice or bill of sale; the loan or lease agreement; and a loan statement or balance confirmation, ideally as of Sep 30, 2026. The corporate tax return she is preparing is, in her words, "due this month".
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a2670b4910a1288" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Lizeth Garcia (Zuleta), source deductions and Dec 15 payroll</div>
+<div class="when">Fri Dec 11, 10:00 AM ET · buyerson · due Tue Dec 15, two days out</div>
+</div>
+<div class="subj">"Source Deduction November 2026" and "Payroll Dec01-Dec15 2026"</div>
+<div class="note">Two payments fall on Tuesday. The November remittance to CRA is $3,571.06; the Dec 2 email has no reply and I see no payment confirmation in the buyerson inbox. Lizeth's paystubs for the Dec 15 pay run arrived Friday (PDFs, which I have not opened). Both emails are still unread.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a23865e1eb89754" target="_blank">Source deductions →</a> &nbsp; <a class="open-thread" href="https://mail.google.com/mail/u/john@buyerson.co/#inbox/1a2659e676b22392" target="_blank">Paystubs →</a>
+</div>
+</div>
+</div>
+
+<div class="conv action">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Action</span> Ahmed Jemaa (Medrecords AI), correction to a company page</div>
+<div class="when">Wed Dec 9, 6:04 AM ET · pricingsaas · 4 days unread</div>
+</div>
+<div class="subj">"Correction: Medrecords AI company facts"</div>
+<div class="note">The co-founder of Medrecords AI wrote to contact@pricingsaas.com. The company page calls them a "Falls Church, VA-based AI company founded 2026". He says the company is run by AI Health Studio LLC of Sheridan, Wyoming, and was founded in 2024, and that the pricing history is accurate. It is a small data fix and a short reply.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a25a79f05d85ab7" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Ulrik Lehrskov-Schmidt and Rob Litterst, Diablo confirmed; data sources are yours</div>
+<div class="when">Sat Dec 12, 12:49 PM ET · pricingsaas · you replied</div>
+</div>
+<div class="subj">"Product Demo -- Dec 8"</div>
+<div class="note">Yesterday's open question is answered. Rob replied at 8:31 AM that Ulrik's summary was right and that he likes adding revenue and customer numbers "if we're able to source that data in an affordable way". You confirmed at 12:49 PM and wrote "I'll explore the data sources and we'll see how much it costs." That leaves one thing owed by you: a price on revenue or ARR and customer-count data. The Diablo cycle starts tomorrow.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a256c669c3e05f0" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Vienna, asking for access to "DoorLoop's account"</div>
+<div class="when">Sat Dec 12, 1:42 PM ET · pricingsaas · new · waiting on Vienna</div>
+</div>
+<div class="subj">"Re: Access to DoorLoop's Account"</div>
+<div class="note">Ulrik passed you a note from someone named Vienna. You replied Saturday that the DoorLoop page on PricingSaaS is one you maintain yourselves, so there is no DoorLoop account or login behind it, and asked what she is trying to do. No answer yet. I can see only your reply, not her original note, so I do not know her company or surname.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a26b90b01f0ff1d" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Angela Paulo (Zuleta), CRA's proposed Q2 adjustments</div>
+<div class="when">Thu Dec 10, 3:09 PM ET · pricingsaas · 3d silent, one business day</div>
+</div>
+<div class="subj">"GST Audit - PricingSaaS"</div>
+<div class="note">No reply from Angela yet to your objections. CRA proposes net tax payable of $25,017.51 on the Q2 return where PricingSaaS claimed an $11,498.12 refund, a swing of $36,515.63 before interest; your main point is that the auditor did not address section 23, which zero-rates advisory and consulting services supplied to non-residents. I have not opened the proposal PDF, so I do not know the date by which CRA expects a response; that date decides how long this can wait. If Angela is still quiet on Tuesday, a nudge is reasonable.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a0824270823a3aa" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv followup">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">Follow-up</span> Tina Sørensen (Willingness to Pay), funding for payroll</div>
+<div class="when">Wed Dec 9, 10:53 AM ET · pricingsaas · payments due by Fri Dec 18</div>
+</div>
+<div class="subj">"PricingSaaS cash flow: payroll shortfall"</div>
+<div class="note">Nothing new since Wednesday. Tina said "we will make the next payments by 18 December at the latest". Nobody has said in the thread whether Ulrik authorised the US$20,000 she prepared, and I cannot see the PricingSaaS Venn balance, so that remains the thing to check before payroll. Still with you: telling Zuleta to book the US$10,000 as capital.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a251657c39f8eef" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<div class="conv fyi">
+<div class="flag"></div>
+<div class="main">
+<div class="head">
+<div class="who"><span class="badge">FYI</span> Benjamin Roure L'Hermitte (Tradoshi), asks to be tracked</div>
+<div class="when">Sat Dec 12, 5:23 PM ET · pricingsaas · new</div>
+</div>
+<div class="subj">"Adding Tradoshi next to TradeZella on PricingSaaS"</div>
+<div class="note">The founder of Tradoshi, a trading journal that competes with TradeZella, wrote to contact@pricingsaas.com asking PricingSaaS to track his company too. His pricing page is public. It is an inbound request for exactly what Diablo does, adding companies and mapping them to competitors, so it could go straight onto that list. No reply needed today.
+<a class="open-thread" href="https://mail.google.com/mail/u/john@pricingsaas.com/#inbox/1a26c5ab6fd546e5" target="_blank">Open thread →</a>
+</div>
+</div>
+</div>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Still waiting, nothing new: James Smith at Upside Law has not yet answered Friday's request for Chris's director resignation and the updated Form 6. Augustin Ouattara's unsolicited report that sessions survive a password change is opened and unanswered; it takes two browsers and five minutes to test. Rick's forwarded AimNorth invoice (number 20261130, $1,000.00, due Nov 30) is still unread. Anand Rajaram at TextExpander is quiet ten days after you sent the connector details; say "draft Anand" for a check-in. Notices worth knowing: Intuit sent "Important Update Regarding Your QuickBooks Online Payroll Subscription" to the buyerson address at 4:10 this morning, which I could not read cleanly, so open it; Venn shows US$524.20 spent at Vercel on Saturday and a $40.00 inbound payment to the Buyerson account from Florent Labourie; Fly.io is closing regions in early 2027 and says it will move your workloads. Melanie Fournier's Thursday email asked for availability for the Raiders U18B-Ducks Kingston tournament (Mar 19 to 21); I cannot see whether you answered the poll. Left out as cold pitches: uSERP, Need My Links (third message), and the other link-exchange and guest-post emails.</p>
+
+<!-- ============== SECTION 4 · NEWS ============== -->
+<div class="agenda-note">
+<strong>The short version.</strong> OpenAI published what it says are machine-checked proofs of famous open problems in mathematics, including the abc conjecture, in the same weekend the Wall Street Journal reported it missed most of its November revenue targets. PostHog, which PricingSaaS and PuckFinder both use, disclosed a breach from Dec 6 to 8. The Pentagon is offering land on 19 bases for AI data centres.
+</div>
+
+<h2 class="bucket-head" id="ai-products">AI Products</h2>
+
+<details class="item">
+<summary>Google launches Gemini smartglasses to take on Meta's Ray-Bans <span class="source-tag">Slashdot · Engadget · Dec 12</span><span class="teaser">$395 from Warby Parker, $449 from Gentle Monster; Samsung builds most of the hardware.</span></summary>
+<div class="body-news">
+<p>The glasses pair with an iPhone or an Android phone to play music, talk to Gemini and take photos. Video is capped at 90 seconds with no livestreaming, and the camera will not record if the indicator light is covered. Warby Parker and Gentle Monster handle design, lenses and retail; the two versions have identical internals, including a 12-megapixel camera.</p>
+<p><a class="source-link" href="https://tech.slashdot.org/story/26/12/12/0711236/can-googles-new-intelligent-eyewear-beat-metas-smartglasses" target="_blank">Slashdot →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Amazon tests four-legged delivery robots in Austin <span class="source-tag">Slashdot · CNBC · Dec 12</span><span class="teaser">They carry packages from the van to the door and can climb stairs.</span></summary>
+<div class="body-news">
+<p>Amazon confirmed a "small-scale field test" with local delivery contractors, using robots from Rivr, the Swiss company it acquired in March. Amazon says the robots work alongside drivers and do not replace them. One resident's video appears to show a worker steering a robot with a controller.</p>
+<p><a class="source-link" href="https://slashdot.org/story/26/12/12/0341211/amazon-begins-testing-four-legged-delivery-robots-in-austin-texas" target="_blank">Slashdot →</a></p>
+</div>
+</details>
+
+<h2 class="bucket-head" id="ai-meta">AI Industry &amp; Meta</h2>
+
+<details class="item">
+<summary>OpenAI publishes claimed proofs of the abc conjecture and the extended Riemann hypothesis <span class="source-tag">OpenAI on GitHub · MIT · Dec 11 and 12 · 558 points on HN</span><span class="teaser">An MIT mathematician reports the machine checks pass, and says that does not settle whether the checked statements match the papers.</span></summary>
+<div class="body-news">
+<p>OpenAI's public mathematics repository added twelve manuscripts on Dec 12, produced by an unreleased model. They include the abc conjecture, Schanuel's conjecture, and the extended Riemann hypothesis for Dedekind zeta functions, of which the Riemann hypothesis itself is a special case. OpenAI calls the manuscripts "raw research data", says about 42% of the headline results are formalized in the proof language Lean, and says some of the rest "could have issues".</p>
+<p>Andrew Sutherland at MIT posted a status page for the Riemann family of results: all checks pass across 1,081 modules and 199,784 lines of Lean. He adds that whether the checked statements say what the papers claim "is a separate question, not settled by these checks". Treat this as a serious claim under review, not an accepted result. The repository also notes that Levent Alpöge announced on Dec 7 that he and a colleague had used Claude to obtain results on the same problems.</p>
+<p><a class="source-link" href="https://github.com/openai/math/blob/main/preprints/The-abc-conjecture-December-11-2026/paper.pdf" target="_blank">abc paper (PDF) →</a> &nbsp; <a class="source-link" href="https://math.mit.edu/~drew/erh/" target="_blank">Sutherland's verification page →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>OpenAI reportedly missed most of its November revenue targets <span class="source-tag">TechCrunch · Wall Street Journal · Dec 12 · 171 points on HN</span><span class="teaser">Enterprise product sales 42% under target; corporate sales up 1% on the month.</span></summary>
+<div class="body-news">
+<p>According to the Journal's reporting, as relayed by TechCrunch, enterprise product sales missed target by 42%, corporate sales grew 1% month over month and consumer sales 6%. Spending from customers such as GitHub, Jane Street and OpenRouter reportedly fell sharply. The causes cited are price cuts and the poorly received GPT-6.2 launch. An earlier Journal report put annualized revenue at about $50 billion at the end of November. For PricingSaaS this is a pricing story: the price cuts are named as a cause.</p>
+<p><a class="source-link" href="https://techcrunch.com/2026/12/12/openai-reportedly-sees-major-revenue-slowdown/" target="_blank">TechCrunch →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Former OpenAI and Anthropic safety staff go to lawmakers <span class="source-tag">TechCrunch · Dec 12</span><span class="teaser">Two ex-employees join the nonprofit Encode to back a California bill limiting frontier AI research.</span></summary>
+<div class="body-news">
+<p>Gavin Weinberg, who resigned from Anthropic, and Jasmine Wang, who says OpenAI fired her under "suspicious circumstances", joined Encode as technical policy advisers. Encode co-sponsors California's SB 27, the Keeping Human Control of AI Act. The bill would let the state limit the computing power used for frontier research, including work on models that improve themselves, and impose a waiting period after a model's weights last change.</p>
+<p><a class="source-link" href="https://techcrunch.com/2026/12/12/ex-openai-and-anthropic-safety-insiders-turn-to-lawmakers-to-rein-in-former-employers/" target="_blank">TechCrunch →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Trump orders civilian agencies to use frontier AI for cyber defence <span class="source-tag">Slashdot · Axios · Dec 12</span><span class="teaser">30 days to inventory internet-facing systems, 90 days to assess risk, a year to replace outdated technology.</span></summary>
+<div class="body-news">
+<p>The memorandum tells agencies to use frontier models to hunt for vulnerabilities; the replacement deadline is subject to funding. At least nine agencies were reportedly hacked in the past month, with US Cyber Command and the State Department the latest reported victims. Officials suspect China-backed hackers using AI tools. This is the federal response to the attack wave behind yesterday's Maryland emergency.</p>
+<p><a class="source-link" href="https://yro.slashdot.org/story/26/12/12/0248239/trump-orders-us-agencies-to-use-ai-for-cyber-defense" target="_blank">Slashdot →</a></p>
+</div>
+</details>
+
+<h2 class="bucket-head" id="innovation">Innovation &amp; Infra</h2>
+
+<details class="item">
+<summary>PostHog discloses a breach from Dec 6 to 8 <span class="source-tag">PostHog · Dec 11 · 183 points on HN</span><span class="teaser">329 third-party AI provider keys taken; names and emails viewed for 321 customers. You use PostHog on both products.</span></summary>
+<div class="body-news">
+<p>PostHog says an attacker chained several bugs, took 329 AI provider keys that customers had sent to PostHog in plain text, and viewed names and emails for 321 customers. It says fewer than 0.5% of organizations were affected and that those were emailed directly.</p>
+<p>Why it is here: PricingSaaS and PuckFinder both run on PostHog. I see no direct notice from PostHog about the breach in either work inbox, which by their account means you were not among those affected; I could not check the personal inbox. Separately, PostHog sent a new-device sign-in alert for the pricingsaas account on Fri Dec 11 at 10:44 AM (Chrome on a Mac, in Canada). That is probably you, and it is worth a second look given the timing.</p>
+<p><a class="source-link" href="https://posthog.com/blog/posthog-attack-dec-2026" target="_blank">PostHog →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Pentagon offers land on 19 military bases for AI data centres <span class="source-tag">Slashdot · CNN · Dec 13</span><span class="teaser">More than 15,300 acres, plus former nuclear weapons and waste sites.</span></summary>
+<div class="body-news">
+<p>CNN's analysis of government documents found sites from Alaska to New Jersey, including Fort Bragg and Fort Hood. In return the Army wants backup power available within one hour of a grid outage for at least 14 consecutive days, and expects access to some of the computing capacity. Projects by Carlyle at Fort Bliss and CyrusOne at Dugway Proving Ground are already under way.</p>
+<p><a class="source-link" href="https://news.slashdot.org/story/26/12/13/0552239/next-sites-for-americas-ai-data-centers-nuclear-waste-sites-and-19-us-military-bases" target="_blank">Slashdot →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Chinese fusion company claims a plasma held steady for 3 hours 9 minutes <span class="source-tag">Slashdot · Gizmodo · Dec 12</span><span class="teaser">The previous record was about 22 minutes. This is the company's own claim.</span></summary>
+<div class="body-news">
+<p>Shanghai-based Energy Singularity says its HH70 superconducting tokamak held a steady plasma at 10 million °C for 3 hours 9 minutes. The previous record was 1,337 seconds, set by France's WEST reactor in February 2025. The company says it is the first such milestone on a commercially built device. The temperature is far below what a power-producing reactor needs; the result is about duration.</p>
+<p><a class="source-link" href="https://hardware.slashdot.org/story/26/12/12/026219/fusion-reactor-in-china-sets-plasma-stability-record-of-3-hours" target="_blank">Slashdot →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Seagate has sold all of next year's hard drives and keeps raising prices <span class="source-tag">Tom's Hardware · Dec 12 · 202 points on HN</span><span class="teaser">Gross margin has gone from about 20% to 60% across a 14-quarter shortage.</span></summary>
+<div class="body-news">
+<p>Seagate's CFO, Gianluca Romano, told a Barclays conference that everything the company can reasonably produce is committed, and that extra capacity is sold within the quarter at higher prices to find the limit of demand: "so far, we have not achieved that peak." Supply has trailed demand for 14 consecutive quarters. A clean example of price discovery under a supply constraint.</p>
+<p><a class="source-link" href="https://www.tomshardware.com/pc-components/hdds/seagate-has-sold-out-all-of-next-years-hdd-supply-keeps-raising-prices-to-test-demand-and-still-hasnt-hit-a-price-ceiling-margins-surge-from-20-percent-to-60-percent-amid-14-quarter-shortage" target="_blank">Tom's Hardware →</a></p>
+</div>
+</details>
+
+<h2 class="bucket-head" id="newsletters">Newsletter Picks</h2>
+
+<details class="item">
+<summary>Ben's Bites: "AI debates debunked" <span class="source-tag">Ben Tossell · Dec 11</span><span class="teaser">Prepared answers for the AI questions relatives ask over the holidays, starting with water.</span></summary>
+<div class="body-news">
+<p>His figures: a typical prompt uses about a sesame seed's worth of water at the data centre, and counting the water used by power plants, one toilet flush equals about 5,500 prompts. His point is that the water argument is really an argument about electricity. Mentioned in passing yesterday; this summary covers the opening section only.</p>
+<p><a class="source-link" href="https://www.bensbites.com/p/ai-debates-debunked" target="_blank">Ben's Bites →</a></p>
+</div>
+</details>
+
+<details class="item">
+<summary>Astral Codex Ten: "Questionable Metaphors" <span class="source-tag">Scott Alexander · Dec 11</span><span class="teaser">A short post picking apart stock metaphors used in arguments about technology.</span></summary>
+<div class="body-news">
+<p>Among the targets: "you can't put the genie back in the bottle" and "it's the One Ring, the only safe option is not to take it". He notes that the person who claimed he could be trusted with the Ring was Frodo, "and he saved the world". Mentioned in passing yesterday; this summary is from the opening of the post.</p>
+<p><a class="source-link" href="https://www.astralcodexten.com/p/questionable-metaphors" target="_blank">Astral Codex Ten →</a></p>
+</div>
+</details>
+
+<p style="font-size:12px; color:var(--slate); margin: 10px 0 0;">Also noted: a WPA2 and WPA3 authentication bypass in MediaTek's access-point driver, which ships in stock firmware from GL.iNet, ASUS, Xiaomi, TP-Link and others, was published without coordination (339 points on Hacker News); Voyager 1 is sending engineering data again after a month of silence; Tracebit found that AI attack agents waste a median of 57.5 minutes on games planted in a cloud environment; Time named Dario Amodei Person of the Year; Anthropic co-founder Tom Brown is giving a share of Anthropic stock to every US child born 2022 to 2026; Latent Space tested models that decide whether to block hijacked tool calls. Nothing new since yesterday from Stratechery, Platformer, the AI Daily Brief, Growth Unhinged, MKT1 or Product Compass; Lenny's only new post is a community digest; Every's feed is empty. Left out by the rules: the Karman funding round.</p>
+
+<footer>
+Generated by Morgan · 2026-12-13 05:06 ET · Sources: gog (buyerson + pricingsaas calendars and inboxes, PuckFinder kids' feed), PuckFinder reminder email, Mission Control (raw API), Hacker News, Slashdot, TechCrunch, Tom's Hardware, OpenAI on GitHub, MIT, PostHog, Ben's Bites, Astral Codex Ten; also checked Stratechery, Platformer, Lenny's, Latent Space, AI Daily Brief, MKT1, Growth Unhinged, Product Compass; Every's feed is empty · Personal calendar and personal inbox NOT read (gog invalid_grant day 106; claude.ai Calendar and Gmail connectors need to be connected again) · Every news link opened and its page title matched this morning · Permalink: <a href="https://johnkotowski.github.io/daily-brief/2026-12-13.html">johnkotowski.github.io/daily-brief/2026-12-13.html</a>
+</footer>
+
+</div>
+</body>
+</html>
